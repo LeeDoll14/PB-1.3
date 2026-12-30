@@ -26,6 +26,22 @@ button{cursor:pointer}
 .btn:active{transform:scale(.95)}
 .btn.ghost{background:transparent;color:var(--fg);border:2px solid currentColor;box-shadow:none}
 .btn.sm{font-size:clamp(13px,1.8vmin,18px);padding:.6em 1.2em}
+.btn.back{background:#8c4742;color:#fff}
+.btn.done{background:#4a6b4f;color:#fff}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:2vmin;padding:1.6vmin 3vmin 2.4vmin;flex:0 0 auto}
+.foot .btn.back,.foot .btn.done{min-width:clamp(130px,16vw,210px)}
+.foot .btn.done{margin-left:auto}
+.foot .hint{opacity:.75;font-size:clamp(13px,1.9vmin,20px)}
+.arrow{flex:none;border:0;border-radius:14px;background:#3b2f2f;color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.28);touch-action:none}
+.arrow svg{width:clamp(24px,4vmin,34px);height:clamp(24px,4vmin,34px);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.arrow:active{transform:scale(.95)}
+.arrow[disabled]{opacity:.25;pointer-events:none}
+.grey .arrow{background:#222}
+.wheel{position:relative;height:clamp(46px,7vmin,64px);border-radius:14px;overflow:hidden;background:#8d9196;box-shadow:0 3px 9px rgba(0,0,0,.35);touch-action:none;cursor:grab}
+.wheel .ridges{position:absolute;inset:0;background:linear-gradient(90deg,#55595e 0,#b9bdc2 3px,#eceef0 6px,#a4a8ad 9px,#55595e 12px) 0 0/12px 100%}
+.wheel .shade{position:absolute;inset:0;background:linear-gradient(#c0392b,#c0392b) center/4px 100% no-repeat,linear-gradient(90deg,rgba(20,22,26,.88),rgba(20,22,26,.12) 32%,rgba(255,255,255,.28) 50%,rgba(20,22,26,.12) 68%,rgba(20,22,26,.88))}
+.wheel input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.wheel:focus-within{outline:3px solid #6c8cff;outline-offset:2px}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:2vmin;padding:2.2vmin 3vmin;flex:0 0 auto}
 .bar h2{font-family:var(--ft);margin:0;font-size:clamp(20px,4vmin,46px);line-height:1.1}
@@ -63,21 +79,29 @@ button{cursor:pointer}
 #peel .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(255,255,255,.75)}
 
 /* layout select */
-#layouts .grid{flex:1;display:flex;flex-wrap:wrap;align-content:center;align-items:flex-end;justify-content:center;gap:2.5vmin;padding:2vmin 3vmin 5vmin;overflow:auto}
+#layouts .body{flex:1;display:flex;gap:3vmin;padding:0 3vmin 3vmin;min-height:0}
+#layouts .live{flex:1;display:flex;flex-direction:column;align-items:center;gap:1.5vmin;min-width:0;min-height:0}
+#layouts .live .box{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+#layouts .live canvas{border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#layouts .live .status{min-height:1.3em;opacity:.75;font-size:clamp(12px,1.9vmin,20px);text-align:center}
+#layouts > video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#layouts.one .grid{display:none}
+#layouts .grid{flex:1;display:flex;flex-wrap:wrap;align-content:safe center;align-items:flex-end;justify-content:center;gap:2vmin;padding:1vmin;overflow:auto;min-width:0;min-height:0}
 .lcard{background:rgba(255,255,255,.55);border:3px solid transparent;border-radius:22px;padding:2vmin;display:flex;flex-direction:column;align-items:center;gap:1.4vmin;
   box-shadow:0 8px 24px rgba(0,0,0,.1);transition:transform .12s}
 .lcard:active{transform:scale(.96)}
-.lcard.def{border-color:var(--accent)}
-.lcard canvas{height:auto;width:auto;max-height:min(34vh,300px);max-width:24vw;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.lcard.sel{border-color:var(--accent);background:rgba(255,255,255,.9)}
+.lcard canvas{height:auto;width:auto;max-height:min(17vh,200px);max-width:14vw;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .lcard b{font-size:clamp(15px,2.3vmin,24px)}
 .lcard small{opacity:.7;font-size:clamp(12px,1.7vmin,17px)}
 
 /* shoot */
 #shoot{background:#000;color:#fff}
 #shoot .stage{position:relative;flex:1;display:grid;place-items:center;overflow:hidden}
-#shoot .vwrap{position:relative}
-#shoot video{display:block;width:100%;height:100%;object-fit:fill;background:#111}
-#shoot video.mirror{transform:scaleX(-1)}
+#shoot .vwrap{position:relative;overflow:hidden}
+#shoot .flip{position:absolute;inset:0}
+#shoot .flip.mirror{transform:scaleX(-1)}
+#shoot video{position:absolute;display:block;width:100%;height:100%;object-fit:fill;background:#111}
 #shoot .guide{position:absolute;border:3px solid rgba(255,255,255,.9);border-radius:6px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);pointer-events:none;transition:all .3s}
 #shoot .guide::after{content:'';position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);
   background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat;opacity:.7}
@@ -94,9 +118,24 @@ button{cursor:pointer}
 #shoot .err{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;text-align:center;padding:6vmin;background:#111}
 #shoot .err.show{display:flex}
 
+/* retake */
+#retake .shots{flex:1;min-height:0;display:grid;justify-content:center;align-content:center;gap:2vmin}
+#retake .shots button{position:relative;padding:0;border:0;border-radius:16px;overflow:hidden;background:#3b2f2f;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+#retake .shots canvas{display:block;width:100%;height:100%}
+#retake .shots button.on{box-shadow:0 0 0 6px #8c4742}
+#retake .shots button.on canvas{opacity:.5}
+#retake .shots i{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;color:#3b2f2f;font-style:normal;font-weight:700;display:grid;place-items:center}
+#retake .shots b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;background:#8c4742;color:#fff;padding:.5em 1.1em;border-radius:999px;font-size:clamp(16px,2.6vmin,24px);white-space:nowrap}
+#retake .shots button.on b{display:block}
+
 /* adjust */
-#adjust .body{flex:1;display:flex;gap:3vmin;padding:0 3vmin 3vmin;min-height:0}
-#adjust .editor{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;min-width:0;min-height:0}
+#adjust .body{flex:1;display:flex;gap:3vmin;padding:0 3vmin;min-height:0}
+#adjust .editor{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vmin;min-width:0;min-height:0}
+#adjust .mid{display:flex;align-items:center;gap:1.4vmin}
+#adjust .up,#adjust .down{width:clamp(110px,18vmin,170px);height:clamp(44px,6vmin,54px)}
+#adjust .left,#adjust .right.arrow{width:clamp(48px,8vmin,64px);height:clamp(90px,17vmin,140px)}
+#adjust .zoombox{width:min(100%,560px)}
+#adjust .zlabel{display:flex;justify-content:space-between;gap:2vmin;margin-bottom:.8vmin;font-size:clamp(13px,1.9vmin,18px)}
 #adjust .ewrap{position:relative;touch-action:none;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);background:#222}
 #adjust .ewrap canvas{display:block;width:100%;height:100%}
 #adjust .marks{position:absolute;inset:0;pointer-events:none}
@@ -105,22 +144,29 @@ button{cursor:pointer}
 #adjust .marks .cross::before,#adjust .marks .cross::after{content:'';position:absolute;background:rgba(255,255,255,.9);left:50%;top:50%;transform:translate(-50%,-50%)}
 #adjust .marks .cross::before{width:2px;height:80px}#adjust .marks .cross::after{width:80px;height:2px}
 #adjust .marks .cross.snap{border-color:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.35)}
-#adjust .tools{display:flex;align-items:center;gap:2vmin;flex-wrap:wrap;justify-content:center}
-#adjust .tools input[type=range]{width:min(36vw,320px);accent-color:var(--accent)}
+#adjust .tools{display:flex;gap:1.5vmin}
 #adjust .side{width:min(26vw,300px);display:flex;flex-direction:column;align-items:center;gap:1.5vmin;min-height:0}
 #adjust .side .strip{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 #adjust .side canvas{max-width:100%;max-height:100%;box-shadow:0 6px 20px rgba(0,0,0,.2);border-radius:4px}
 #adjust .side .hot{position:absolute;border:4px solid transparent;border-radius:4px;cursor:pointer}
 #adjust .side .hot.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,255,255,.8)}
-#adjust .nav{display:flex;gap:1.5vmin}
 
 /* edit */
-#edit .body{flex:1;display:flex;gap:3vmin;padding:0 3vmin 3vmin;min-height:0}
+#edit .body{flex:1;display:flex;gap:3vmin;padding:0 3vmin;min-height:0}
 #edit .pv{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
 #edit .stack{position:relative;box-shadow:0 10px 30px rgba(0,0,0,.25);touch-action:none}
 #edit .stack > canvas{position:absolute;inset:0;width:100%;height:100%}
 #edit .stack .guard{pointer-events:none}
 #edit .stickers{position:absolute;inset:0;overflow:hidden}
+#edit .fmark{position:absolute;pointer-events:none;outline:calc(4px*var(--uz,1)) solid var(--accent);box-shadow:0 0 0 calc(6px*var(--uz,1)) rgba(255,255,255,.8)}
+.fpick{display:flex;flex-direction:column;gap:1vmin;margin-bottom:2vmin}
+.fall{display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(15px,2.2vmin,22px);min-height:44px;cursor:pointer}
+.fall input{width:28px;height:28px;accent-color:var(--accent)}
+.fhint{opacity:.7;font-size:clamp(12px,1.7vmin,17px)}
+.fphotos{display:flex;gap:1.2vmin}
+.fphotos button{flex:0 1 110px;min-width:0;border:3px solid transparent;border-radius:12px;background:rgba(127,127,127,.2);padding:4px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fphotos button.on{border-color:var(--accent)}
+.fphotos canvas{width:100%;max-height:90px;object-fit:contain;border-radius:6px}
 .stk{position:absolute;transform-origin:center;touch-action:none;line-height:1;white-space:nowrap;cursor:grab}
 .stk img{display:block;height:100%;width:auto;pointer-events:none}
 .stk.sel{outline:2px dashed rgba(255,255,255,.95);outline-offset:6px;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
@@ -149,7 +195,7 @@ button{cursor:pointer}
 #edit .actions{display:flex;gap:1.5vmin;padding:1.5vmin 2vmin;border-top:1px solid rgba(0,0,0,.08);flex:0 0 auto}
 
 /* share */
-#share .body{flex:1;display:flex;align-items:center;justify-content:center;gap:5vmin;padding:2vmin 5vmin 5vmin;min-height:0}
+#share .body{flex:1;display:flex;align-items:center;justify-content:center;gap:5vmin;padding:1vmin 5vmin;min-height:0}
 #share .final{max-height:100%;max-width:38vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #share .opts{display:flex;flex-direction:column;gap:2.5vmin;max-width:520px}
 .opt{display:flex;align-items:center;gap:2.5vmin;padding:2.5vmin 3vmin;border-radius:20px;background:rgba(255,255,255,.6);border:3px solid transparent;text-align:left}
@@ -161,7 +207,7 @@ button{cursor:pointer}
 .opt.on .box{background:var(--accent)}
 
 /* done */
-#done .body{flex:1;display:flex;align-items:center;justify-content:center;gap:6vmin;padding:2vmin 5vmin 5vmin;min-height:0;text-align:center}
+#done .body{flex:1;display:flex;align-items:center;justify-content:center;gap:6vmin;padding:1vmin 5vmin;min-height:0;text-align:center}
 #done .final{max-height:100%;max-width:34vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #done .info{display:flex;flex-direction:column;align-items:center;gap:2vmin;max-width:520px}
 #done .qr{background:#fff;padding:14px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
@@ -238,6 +284,17 @@ button{cursor:pointer}
 #admin .stat b{display:block;font-size:24px;color:#fff}
 #admin .stat span{color:#8e95a3;font-size:12px}
 #admin video{width:min(480px,100%);border-radius:10px;background:#000}
+#admin .fview{position:relative;overflow:hidden;width:min(704px,100%);aspect-ratio:16/9;border-radius:12px;background:#000}
+#admin .fview video{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:fill}
+#admin .fview .fbox{position:absolute;border:3px solid #fff;box-shadow:0 0 0 2000px rgba(0,0,0,.62);pointer-events:none}
+#admin .fview .fmsg{position:absolute;inset:0;display:grid;place-items:center;color:#b3bac8;text-align:center;padding:20px}
+#admin .framing{display:flex;gap:24px;flex-wrap:wrap}
+#admin .fsharp{flex:1 1 220px;max-width:300px;display:flex;flex-direction:column;gap:8px}
+#admin .fsharp div{display:flex;justify-content:space-between;background:#1c2027;border-radius:10px;padding:10px 14px}
+#admin .fctl{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin:16px 0;max-width:1030px}
+#admin .fctl .z{flex:1 1 280px}
+#admin .fctl .arrows{display:flex;gap:10px;margin-top:8px}
+#admin .fctl .arrow{width:70px;height:60px;background:#4f6ef7}
 #admin .assetprev{height:60px;max-width:160px;object-fit:contain;border-radius:6px;background:#0d0e11;vertical-align:middle}
 #admin .layoutsel{display:flex;gap:10px;flex-wrap:wrap}
 #admin .layoutsel label{display:flex;align-items:center;gap:6px;background:#1c2027;border:1px solid #2c323d;border-radius:10px;padding:8px 12px}
@@ -245,15 +302,19 @@ button{cursor:pointer}
 #modal .card canvas{width:260px;height:260px;image-rendering:pixelated}
 
 @media (max-aspect-ratio: 1/1){
+  #layouts .body{flex-direction:column}
+  #layouts .grid{flex:0 0 auto;max-height:36vh}
+  .lcard canvas{max-height:12vh}
   #adjust .body,#edit .body{flex-direction:column}
-  #adjust .side{width:auto;height:24vh;flex-direction:row}
+  #adjust .side{width:auto;height:30vh;flex-direction:row}
+  #adjust .side .strip{align-self:stretch}
   #edit .panel{width:auto;height:36vh}
   #share .body,#done .body{flex-direction:column}
   #share .final,#done .final{max-width:70vw;max-height:40vh}
 }
 
 /* ---- inner pages, grey editor, zoom, tool sizes ---- */
-#layouts,#share,#done,#adjust,#edit{background-size:cover;background-position:center}
+#layouts,#share,#done,#retake,#adjust,#edit{background-size:cover;background-position:center}
 .screen.grey{--fg:#eeeeee;background:#535353;color:#eee}
 .grey .timer .track{stroke:rgba(255,255,255,.15)}
 #edit.grey .panel{background:#3c3c3c}
@@ -298,16 +359,20 @@ button{cursor:pointer}
 <!-- LAYOUT PICK -->
 <section id="layouts" class="screen">
   <div class="bar">
-    <div><h2>Choose your layout</h2><div class="hint">Tap one to start the camera</div></div>
-    <div class="right"><button class="btn ghost sm back">✕ Cancel</button></div>
+    <div><h2>Choose your layout</h2><div class="hint">Tap a layout to see yourself in it</div></div>
   </div>
-  <div class="grid"></div>
+  <div class="body">
+    <div class="live"><div class="box"><canvas></canvas></div><div class="status"></div></div>
+    <div class="grid"></div>
+  </div>
+  <div class="foot"><button class="btn back">‹ Back</button><button class="btn done use">Tap to start</button></div>
+  <video playsinline muted autoplay></video>
 </section>
 
 <!-- SHOOT -->
 <section id="shoot" class="screen">
   <div class="stage">
-    <div class="vwrap"><video playsinline muted autoplay></video><div class="guide"></div></div>
+    <div class="vwrap"><div class="flip"><video playsinline muted autoplay></video></div><div class="guide"></div></div>
     <div class="label"></div>
     <div class="count"></div>
     <div class="thumbs"></div>
@@ -316,39 +381,46 @@ button{cursor:pointer}
 </section>
 <div id="flash"></div>
 
+<!-- RETAKE -->
+<section id="retake" class="screen">
+  <div class="bar">
+    <div><h2>Any photos to redo?</h2><div class="hint">Tap the ones you want to take again</div></div>
+    <div class="right"><div class="hint">Keeps all when time runs out</div><div class="timer"></div></div>
+  </div>
+  <div class="shots"></div>
+  <div class="foot"><div class="hint">You can retake once</div><button class="btn done"></button></div>
+</section>
+
 <!-- ADJUST -->
 <section id="adjust" class="screen">
   <div class="bar">
-    <div><h2>Center your photos</h2><div class="hint">Drag to move · pinch or use the slider to zoom</div></div>
-    <div class="right"><div class="timer"></div><button class="btn done">Done ✓</button></div>
+    <div><h2>Center your photos</h2><div class="hint">Use the arrows to move the photo</div></div>
+    <div class="right"><div class="hint which"></div><div class="timer"></div></div>
   </div>
   <div class="body">
     <div class="editor">
-      <div class="ewrap"><canvas></canvas><div class="marks"></div></div>
-      <div class="tools">
-        <span>➖</span><input type="range" class="zoom" min="1" max="3" step="0.01" value="1"><span>➕</span>
-        <button class="btn ghost sm center">◎ Center</button>
-        <button class="btn ghost sm auto hidden">✨ Auto</button>
-        <button class="btn ghost sm reset">↺ Reset</button>
-      </div>
+      <button class="arrow up" aria-label="Move photo up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+      <div class="mid"><button class="arrow left" aria-label="Move photo left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ewrap"><canvas></canvas><div class="marks"></div></div><button class="arrow right" aria-label="Move photo right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <button class="arrow down" aria-label="Move photo down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+      <div class="zoombox"><div class="zlabel"><b>Zoom</b><span></span></div><div class="wheel" ><div class="ridges"></div><div class="shade"></div><input type="range" aria-label="Zoom" min="1" max="3" step="0.01" value="1"></div></div>
     </div>
-    <div class="side">
-      <div class="strip"><canvas></canvas></div>
-      <div class="nav"><button class="btn ghost sm prev">‹ Prev</button><button class="btn sm next">Next ›</button></div>
-    </div>
+    <div class="side"><div class="strip"><canvas></canvas></div></div>
   </div>
+  <div class="foot"><button class="btn back">‹ Back</button>
+    <div class="tools"><button class="btn ghost sm center">Center</button><button class="btn ghost sm auto hidden">Auto</button><button class="btn ghost sm reset">Reset</button></div>
+    <button class="btn done">Done</button></div>
 </section>
 
 <!-- EDIT -->
 <section id="edit" class="screen">
   <div class="bar">
     <div><h2>Make it yours</h2><div class="hint">Pinch or use ＋ − to zoom the photo</div></div>
-    <div class="right"><div class="timer"></div><button class="btn done">Done ✓</button></div>
+    <div class="right"><div class="timer"></div></div>
   </div>
   <div class="body">
     <div class="pv"><div class="zoombar"><button data-z="out">−</button><button data-z="fit">Fit</button><button data-z="in">＋</button></div><div class="stack">
       <canvas class="photo"></canvas><canvas class="frame"></canvas>
-      <div class="stickers"></div><canvas class="guard"></canvas>
+      <div class="stickers"></div><canvas class="guard"></canvas><div class="fmark hidden"></div>
     </div></div>
     <div class="panel">
       <div class="tabs"></div>
@@ -356,6 +428,7 @@ button{cursor:pointer}
       <div class="actions"><button class="btn ghost sm undo">↶ Undo</button><button class="btn ghost sm clear">Clear stickers</button></div>
     </div>
   </div>
+  <div class="foot"><button class="btn back">‹ Back</button><button class="btn done">Done</button></div>
 </section>
 
 <!-- SHARE -->
@@ -369,16 +442,16 @@ button{cursor:pointer}
     <div class="opts">
       <button class="opt" data-k="gallery"><span class="ico">🖼️</span><span><b>Add to event gallery</b><small>Everyone at the event can see it</small></span><span class="box">✓</span></button>
       <button class="opt" data-k="link"><span class="ico">📱</span><span><b>Get my photo</b><small>Scan a QR code to save it on your phone</small></span><span class="box">✓</span></button>
-      <button class="btn finish">Finish ✓</button>
     </div>
   </div>
+  <div class="foot"><button class="btn back">‹ Back</button><button class="btn done finish">Done</button></div>
 </section>
 
 <!-- DONE -->
 <section id="done" class="screen">
   <div class="bar">
     <div><h2 class="dtitle">Thank you!</h2></div>
-    <div class="right"><div class="timer"></div><button class="btn ghost sm print hidden">🖨️ Print</button><button class="btn sm close">Done</button></div>
+    <div class="right"><div class="timer"></div></div>
   </div>
   <div class="body">
     <img class="final" alt="">
@@ -389,6 +462,7 @@ button{cursor:pointer}
       <div class="code"></div>
     </div>
   </div>
+  <div class="foot"><button class="btn ghost print hidden">🖨️ Print</button><button class="btn done close">Done</button></div>
 </section>
 
 <!-- OVERLAYS -->
@@ -1717,6 +1791,30 @@ function loadImage(src) {
   return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
 }
 
+/* photo file names: EventName_012_CODE.jpg, the same in Google Drive and on the tablet */
+const safeName = t => String(t || '').replace(/['’]/g, '').replace(/[^\p{L}\p{N}\p{M}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'Event';
+const photoName = r => [safeName(r.eventName), r.seq ? String(r.seq).padStart(3, '0') : '', r.code].filter(Boolean).join('_') + '.jpg';
+
+/* metal wheel: drag it sideways to change its value; arrow keys work when it is focused */
+function bindWheel(el, onChange) {
+  const inp = $('input', el), rid = $('.ridges', el), min = +inp.min, max = +inp.max; let from = null;
+  const paint = () => { rid.style.backgroundPositionX = (+inp.value - min) / (max - min) * el.clientWidth * 1.4 + 'px'; };
+  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); from = { id: e.pointerId, x: e.clientX, v: +inp.value }; });
+  el.addEventListener('pointermove', e => { if (!from || from.id !== e.pointerId) return; inp.value = from.v + (e.clientX - from.x) / (el.clientWidth * 1.4) * (max - min); paint(); onChange(+inp.value); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => el.addEventListener(t, () => { from = null; }));
+  inp.addEventListener('input', e => { e.stopPropagation(); paint(); onChange(+inp.value); });
+  return { set(v) { inp.value = v; paint(); } };
+}
+/* arrow button: one step per tap, keeps going while held */
+function bindHold(btn, fn, onEnd) {
+  let t = null, held = false;
+  const stop = () => { clearTimeout(t); t = null; if (held) { held = false; onEnd && onEnd(); } };
+  const again = () => { if (!held) return; if (btn.disabled || !btn.isConnected || btn.offsetParent === null) return stop(); fn(); t = setTimeout(again, 70); };
+  btn.addEventListener('pointerdown', e => { stop(); btn.setPointerCapture(e.pointerId); held = true; fn(); t = setTimeout(again, 350); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => btn.addEventListener(k, stop));
+  btn.addEventListener('click', e => { if (e.detail === 0) { fn(); onEnd && onEnd(); } }); // keyboard
+}
+
 /* ---------- localStorage (safe) ---------- */
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -1757,7 +1855,9 @@ const Assets = {
     const u = await this.url(k); if (!u) return null;
     try { const im = await loadImage(u); this.cache.set(k, im); return im; } catch (e) { return null; }
   },
-  async remove(k) { if (k) { this.cache.delete(k); await DB.del('assets', k); } }
+  async remove(k) { if (k) { this.cache.delete(k); await DB.del('assets', k); } },
+  /* duplicated events share their images, so delete one only when no event uses it any more */
+  async release(k) { if (k && !JSON.stringify(Events.list()).includes(k)) await this.remove(k); }
 };
 
 /* ---------- fonts ---------- */
@@ -1808,7 +1908,7 @@ const EVENT_DEFAULTS = {
   frames: { colors: { bg: '#fffaf3', accent: '#b88a5a', text: '#3b2f2f' }, line1: '', line2: '',
     builtin: ['classic', 'gold', 'floral', 'polaroid', 'film', 'confetti', 'y2k', 'minimal'], custom: [], def: 'b:gold', guestPick: true },
   session: { layouts: ['strip4', 'strip3', 'grid', 'duo', 'single'], defLayout: 'strip4', countdown: 3, between: 1.5,
-    adjustOn: true, adjustSecs: 30, autoCenter: true, editOn: true, editSecs: 90, idleSecs: 60, shareSecs: 30, doneSecs: 45 },
+    framing: { z: 1, x: 0, y: 0 }, retakeOn: true, retakeSecs: 20, adjustOn: true, adjustSecs: 30, autoCenter: true, editOn: true, editSecs: 90, idleSecs: 60, shareSecs: 30, doneSecs: 45 },
   sharing: { ask: true, defGallery: false, defLink: true, albumLink: '', albumOnDone: false },
   stickers: []
 };
@@ -2037,7 +2137,7 @@ function cropRect(shot, slot, crop) {
   return { x: cx - w / 2, y: cy - h / 2, w, h, cx, cy };
 }
 
-/* draw photos (cropped + filtered) into a ctx already scaled to layout units */
+/* draw photos (cropped + filtered) into a ctx already scaled to layout units; filter is one id, or a list with one id per photo */
 function drawPhotos(ctx, L, shots, crops, filter, scale) {
   ctx.fillStyle = '#ddd'; ctx.fillRect(0, 0, L.W, L.H);
   L.slots.forEach((s, i) => {
@@ -2046,7 +2146,10 @@ function drawPhotos(ctx, L, shots, crops, filter, scale) {
     const r = cropRect(shot, s, crops[i]);
     ctx.drawImage(shot, r.x, r.y, r.w, r.h, s[0], s[1], s[2], s[3]);
   });
-  if (filter && filter !== 'none') for (const s of L.slots) applyFilter(ctx, Math.floor(s[0] * scale), Math.floor(s[1] * scale), Math.ceil(s[2] * scale), Math.ceil(s[3] * scale), filter);
+  L.slots.forEach((s, i) => {
+    const x = Math.floor(s[0] * scale), y = Math.floor(s[1] * scale); // round outwards so no unfiltered line is left at the edges
+    applyFilter(ctx, x, y, Math.ceil((s[0] + s[2]) * scale) - x, Math.ceil((s[1] + s[3]) * scale) - y, Array.isArray(filter) ? filter[i] : filter);
+  });
 }
 
 async function drawSticker(ctx, st) {
@@ -2078,8 +2181,11 @@ async function composeFinal({ layoutId, shots, crops, filter, stickers, frameId,
 }
 
 /* ================= GUEST FLOW ================= */
-let CURRENT = 'attract';
+let CURRENT = 'attract', shownAt = -1e9;
+/* a quick second tap must not press a button on the screen that has just opened */
+document.addEventListener('click', e => { if (e.detail && performance.now() - shownAt < 350 && e.target.closest('.screen')) { e.stopPropagation(); e.preventDefault(); } }, true);
 function show(id) {
+  if (id !== CURRENT) shownAt = performance.now();
   CURRENT = id;
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   $('#peel').classList.toggle('hidden', id !== 'attract');
@@ -2106,8 +2212,8 @@ async function applyPages() {
   const d = EV.design, same = d.pageMode === 'front';
   const key = same ? d.bgImage : d.pageMode === 'image' ? d.pageImage : null;
   const url = key ? await Assets.url(key) : null, veil = url ? (same ? d.veil : d.pageVeil) || 0 : 0;
-  for (const id of ['layouts', 'share', 'done', 'adjust', 'edit']) {
-    const el = $('#' + id), editor = id === 'adjust' || id === 'edit';
+  for (const id of ['layouts', 'share', 'done', 'retake', 'adjust', 'edit']) {
+    const el = $('#' + id), editor = id === 'retake' || id === 'adjust' || id === 'edit';
     const grey = editor && d.editorBg === 'grey';
     el.classList.toggle('grey', grey);
     el.style.backgroundColor = grey ? '' : same ? d.bg : d.pageBg;
@@ -2168,6 +2274,11 @@ function beep(freq = 880, dur = 0.12, vol = 0.15) {
 function shutterSound() { beep(1600, 0.05, 0.2); setTimeout(() => beep(900, 0.08, 0.15), 60); }
 
 /* ---------- camera ---------- */
+/* the part of the camera picture this event uses (Admin → Session → Camera framing) */
+function camFrame(vw, vh) {
+  const f = EV.session.framing, z = clamp(+f.z || 1, 1, 2.5), w = vw / z, h = vh / z;
+  return { x: (vw - w) / 2 * (1 + clamp(+f.x || 0, -100, 100) / 100), y: (vh - h) / 2 * (1 + clamp(+f.y || 0, -100, 100) / 100), w, h, width: w, height: h };
+}
 const Cam = {
   stream: null, _p: null,
   start() {
@@ -2222,9 +2333,9 @@ const Cam = {
   async attach(video) { video.srcObject = this.stream; try { await video.play(); } catch (e) { } if (!video.videoWidth) await new Promise(r => video.addEventListener('loadedmetadata', r, { once: true })); },
   stop() { this.gen = (this.gen || 0) + 1; if (Device.get().cameraId === 'usb' && window.AndroidBridge?.usbStop) window.AndroidBridge.usbStop(); if (this.stream) this.stream.getTracks().forEach(t => t.stop()); this.stream = null; $$('video').forEach(v => { v.srcObject = null; }); },
   capture(video) {
-    const c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight;
+    const F = camFrame(video.videoWidth, video.videoHeight), c = document.createElement('canvas'); c.width = Math.round(F.w); c.height = Math.round(F.h);
     const x = c.getContext('2d'); if (Device.get().mirrorSaved) { x.translate(c.width, 0); x.scale(-1, 1); }
-    x.drawImage(video, 0, 0); return c;
+    x.drawImage(video, F.x, F.y, F.w, F.h, 0, 0, c.width, c.height); return c;
   }
 };
 function camErrorText(e) {
@@ -2237,10 +2348,10 @@ function camErrorText(e) {
 
 /* ---------- session ---------- */
 let Sess = null, shootToken = 0;
-function newSession() { return { layoutId: null, shots: [], crops: [], crops0: [], filter: 'none', stickers: [], frameId: null, history: [], gallery: false, link: true, final: null }; }
+function newSession() { return { layoutId: null, shots: [], crops: [], crops0: [], filters: [], filterAll: false, retaken: false, stickers: [], frameId: null, history: [], gallery: false, link: true, final: null }; }
 
 function goAttract() {
-  shootToken++; Idle.disarm(); stopTimers(); Cam.stop(); Sess = null;
+  shootToken++; LayPv.close(); Idle.disarm(); stopTimers(); Cam.stop(); Sess = null;
   $('#modal').classList.remove('show');
   show('attract');
 }
@@ -2254,25 +2365,80 @@ async function startSession() {
   beep(660, 0.08);
   Sess = newSession();
   const ls = EV.session.layouts.filter(k => LAYOUTS[k]);
-  if (ls.length <= 1) return chooseLayout(ls[0] || 'strip4');
+  if (!ls.length) ls.push('strip4');
+  $('#layouts').classList.toggle('one', ls.length === 1);
+  $('#layouts h2').textContent = ls.length === 1 ? 'Ready?' : 'Choose your layout';
+  $('#layouts .hint').textContent = ls.length === 1 ? 'This is how your photos will look' : 'Tap a layout to see yourself in it';
   show('layouts');
   Idle.arm(EV.session.idleSecs, goAttract);
-  Cam.start().catch(() => { }); // warm up the camera while they choose
   const grid = $('#layouts .grid'); grid.innerHTML = '';
   const order = [EV.session.defLayout, ...ls.filter(k => k !== EV.session.defLayout)].filter(k => ls.includes(k));
-  for (const k of order) {
+  if (order.length > 1) for (const k of order) {
     const L = LAYOUTS[k], card = document.createElement('button');
-    card.className = 'lcard' + (k === EV.session.defLayout ? ' def' : '');
+    card.className = 'lcard'; card.dataset.k = k;
     card.innerHTML = `<b>${esc(L.name)}</b><small>${esc(L.desc)}</small>`;
-    card.onclick = () => chooseLayout(k);
+    card.onclick = () => LayPv.select(k);
     grid.appendChild(card);
     composeFinal({ layoutId: k, shots: [], crops: [], filter: 'none', stickers: [], frameId: defaultFrame(EV, k), ev: EV, scale: 0.3 })
       .then(cv => card.prepend(cv));
   }
+  LayPv.open(order[0]);
 }
 
+/* ---------- live preview of the highlighted layout, shown before the guest confirms it ---------- */
+const LayPv = {
+  k: null, token: 0, frame: null, scale: 1,
+  async open(k) {
+    const token = ++this.token, v = $('#layouts video'), status = $('#layouts .status');
+    status.textContent = 'Starting camera…';
+    this.select(k); this.loop(token);
+    try {
+      await Cam.start();
+      if (token !== this.token || CURRENT !== 'layouts') { if (CURRENT === 'attract') Cam.stop(); return; } // cancelled while the camera was opening
+      await Cam.attach(v);
+      if (token === this.token) status.textContent = '';
+    } catch (e) { if (token === this.token) status.textContent = 'Live preview isn’t available, but you can still choose a layout'; }
+  },
+  close() { this.token++; $('#layouts video').srcObject = null; },
+  select(k) {
+    this.k = k; $$('#layouts .lcard').forEach(c => c.classList.toggle('sel', c.dataset.k === k));
+    this.layout();
+  },
+  async layout() {
+    const k = this.k, L = LAYOUTS[k], box = $('#layouts .box'), cv = $('canvas', box);
+    const fit = Math.min((box.clientWidth - 10) / L.W, (box.clientHeight - 10) / L.H); if (!(fit > 0)) return;
+    const scale = Math.min(1, fit * Math.min(2, devicePixelRatio || 1));
+    this.frame = null; this.scale = scale;
+    cv.width = Math.round(L.W * scale); cv.height = Math.round(L.H * scale);
+    cv.style.width = L.W * fit + 'px'; cv.style.height = L.H * fit + 'px';
+    this.draw();
+    const fr = await renderFrame(EV, k, defaultFrame(EV, k), scale);
+    if (this.k === k && this.scale === scale) { this.frame = fr; this.draw(); }
+  },
+  loop(token) {
+    let last = 0;
+    const step = now => {
+      if (token !== this.token || CURRENT !== 'layouts') return;
+      if (now - last > 38) { last = now; this.draw(); } // about 25 fps is enough and keeps tablets cool
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  },
+  draw() {
+    const L = LAYOUTS[this.k], v = $('#layouts video'), x = $('#layouts .box canvas').getContext('2d'), mirror = Device.get().mirrorPreview;
+    x.setTransform(this.scale, 0, 0, this.scale, 0, 0);
+    drawPhotos(x, L, [], [], 'none', this.scale);
+    if (v.srcObject && v.readyState >= 2) for (const s of L.slots) {
+      const F = camFrame(v.videoWidth, v.videoHeight), r = cropRect(F, s, { cx: F.w / 2, cy: F.h / 2, z: 1 });
+      x.save(); x.translate(s[0] + (mirror ? s[2] : 0), s[1]); if (mirror) x.scale(-1, 1);
+      x.drawImage(v, F.x + r.x, F.y + r.y, r.w, r.h, 0, 0, s[2], s[3]); x.restore();
+    }
+    if (this.frame) x.drawImage(this.frame, 0, 0, L.W, L.H);
+  }
+};
+
 async function chooseLayout(k) {
-  Idle.disarm();
+  Idle.disarm(); LayPv.close();
   Sess.layoutId = k; Sess.frameId = defaultFrame(EV, k);
   show('shoot');
   runShoot();
@@ -2283,52 +2449,103 @@ function layoutVideo() {
   if (!v.videoWidth) return;
   const s = Math.min(st.clientWidth / v.videoWidth, st.clientHeight / v.videoHeight);
   w.style.width = v.videoWidth * s + 'px'; w.style.height = v.videoHeight * s + 'px';
+  const F = camFrame(v.videoWidth, v.videoHeight); // show only the framed part
+  Object.assign(v.style, { width: v.videoWidth / F.w * 100 + '%', height: v.videoHeight / F.h * 100 + '%', left: -F.x / F.w * 100 + '%', top: -F.y / F.h * 100 + '%' });
 }
 function setGuide(slot) {
   const v = $('#shoot video'), g = $('#shoot .guide');
   if (!v.videoWidth) return;
-  const r = cropRect({ width: v.videoWidth, height: v.videoHeight }, slot, { cx: v.videoWidth / 2, cy: v.videoHeight / 2, z: 1 });
-  Object.assign(g.style, { left: r.x / v.videoWidth * 100 + '%', top: r.y / v.videoHeight * 100 + '%', width: r.w / v.videoWidth * 100 + '%', height: r.h / v.videoHeight * 100 + '%' });
+  const F = camFrame(v.videoWidth, v.videoHeight), r = cropRect(F, slot, { cx: F.w / 2, cy: F.h / 2, z: 1 });
+  Object.assign(g.style, { left: r.x / F.w * 100 + '%', top: r.y / F.h * 100 + '%', width: r.w / F.w * 100 + '%', height: r.h / F.h * 100 + '%' });
 }
 
-async function runShoot() {
+/* takes every photo, or only the ones listed in `redo` */
+async function runShoot(redo = null) {
   const token = ++shootToken, L = LAYOUTS[Sess.layoutId], sc = $('#shoot'), v = $('video', sc);
   const label = $('.label', sc), count = $('.count', sc), thumbs = $('.thumbs', sc), err = $('.err', sc);
+  const list = redo || L.slots.map((_, i) => i), alive = () => token === shootToken;
   err.classList.remove('show'); label.textContent = ''; count.textContent = '';
   thumbs.innerHTML = L.slots.map(() => '<div></div>').join('');
-  v.classList.toggle('mirror', !!Device.get().mirrorPreview);
+  const thumb = i => {
+    const shot = Sess.shots[i], t = document.createElement('canvas'); t.width = 240; t.height = Math.round(240 * shot.height / shot.width);
+    t.getContext('2d').drawImage(shot, 0, 0, t.width, t.height); thumbs.children[i].style.backgroundImage = `url(${t.toDataURL('image/jpeg', 0.7)})`;
+  };
+  Sess.shots.forEach((_, i) => thumb(i));
+  $('.flip', sc).classList.toggle('mirror', !!Device.get().mirrorPreview);
   try { await Cam.start(); await Cam.attach(v); }
-  catch (e) { if (token !== shootToken) return; $('.why', err).textContent = camErrorText(e); err.classList.add('show'); return; }
-  if (token !== shootToken) return;
+  catch (e) {
+    if (!alive()) return;
+    if (redo) { toast('The camera isn’t available, so we kept your photos'); return finishShots([], token); }
+    $('.why', err).textContent = camErrorText(e); err.classList.add('show'); return;
+  }
+  if (!alive()) return;
   layoutVideo();
-  const alive = () => token === shootToken;
-  for (let i = 0; i < L.slots.length; i++) {
+  for (const [n0, i] of list.entries()) {
     setGuide(L.slots[i]);
     $$('div', thumbs).forEach((d, j) => d.classList.toggle('now', j === i));
-    label.textContent = i === 0 ? 'Get ready! 😄' : `Photo ${i + 1} of ${L.slots.length}`;
-    await sleep(i === 0 ? 1500 : EV.session.between * 1000); if (!alive()) return;
-    label.textContent = `Photo ${i + 1} of ${L.slots.length}`;
+    const name = redo ? `Retake photo ${i + 1}` : `Photo ${i + 1} of ${L.slots.length}`;
+    label.textContent = n0 === 0 ? 'Get ready! 😄' : name;
+    await sleep(n0 === 0 ? 1500 : EV.session.between * 1000); if (!alive()) return;
+    label.textContent = name;
     for (let n = EV.session.countdown; n > 0; n--) {
       count.textContent = n; count.classList.remove('pop'); void count.offsetWidth; count.classList.add('pop');
       beep(n === 1 ? 990 : 740, 0.1); await sleep(1000); if (!alive()) return;
     }
     count.textContent = '';
-    const shot = Cam.capture(v);
+    Sess.shots[i] = Cam.capture(v);
     const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); shutterSound();
-    Sess.shots[i] = shot;
-    const t = document.createElement('canvas'); t.width = 240; t.height = Math.round(240 * shot.height / shot.width); t.getContext('2d').drawImage(shot, 0, 0, t.width, t.height);
-    thumbs.children[i].style.backgroundImage = `url(${t.toDataURL('image/jpeg', 0.7)})`;
+    thumb(i);
   }
   await sleep(700); if (!alive()) return;
-  Cam.stop();
   label.textContent = 'Looking good! ✨';
-  for (let i = 0; i < L.slots.length; i++) {
-    Sess.crops[i] = await autoCrop(Sess.shots[i], L.slots[i]);
-    Sess.crops0[i] = { ...Sess.crops[i] };
-  }
-  if (!alive()) return;
-  nextStage('shoot');
+  if (redo) Sess.retaken = true;
+  return finishShots(list, token);
 }
+/* center the new photos, then go on */
+async function finishShots(list, token) {
+  const S = Sess, L = LAYOUTS[S.layoutId];
+  for (const i of list) { S.crops[i] = await autoCrop(S.shots[i], L.slots[i]); S.crops0[i] = { ...S.crops[i] }; }
+  if (token !== shootToken || Sess !== S) return;
+  if (canRetake()) Retake.open(); else { Cam.stop(); nextStage('shoot'); }
+}
+const canRetake = () => EV.session.retakeOn && !Sess.retaken;
+
+/* ---------- RETAKE (once per session) ---------- */
+const Retake = {
+  sel: new Set(),
+  open() {
+    this.sel.clear(); show('retake');
+    const box = $('#retake .shots'), L = LAYOUTS[Sess.layoutId]; box.innerHTML = '';
+    L.slots.forEach((s, i) => {
+      const b = document.createElement('button'), c = document.createElement('canvas'), r = cropRect(Sess.shots[i], s, Sess.crops[i]);
+      c.width = 640; c.height = Math.round(640 * s[3] / s[2]); c.getContext('2d').drawImage(Sess.shots[i], r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
+      b.append(c); b.insertAdjacentHTML('beforeend', `<i>${i + 1}</i><b>↻ Retake</b>`); b.setAttribute('aria-label', `Photo ${i + 1}`);
+      b.onclick = () => { this.sel.has(i) ? this.sel.delete(i) : this.sel.add(i); this.paint(); };
+      box.appendChild(b);
+    });
+    this.paint(); this.layout();
+    Timers.retake.start(EV.session.retakeSecs || 20, () => this.keep());
+  },
+  paint() {
+    const n = this.sel.size;
+    $$('#retake .shots button').forEach((b, i) => { b.classList.toggle('on', this.sel.has(i)); b.setAttribute('aria-pressed', this.sel.has(i)); });
+    $('#retake .done').textContent = n ? `Retake ${n} photo${n > 1 ? 's' : ''}` : 'Keep all photos';
+  },
+  /* use the number of columns that makes the photos biggest */
+  layout() {
+    const box = $('#retake .shots'), slots = LAYOUTS[Sess.layoutId].slots, n = slots.length, a = slots[0][2] / slots[0][3], gap = 28;
+    let best = { w: 0 };
+    for (let c = 1; c <= n; c++) { const rows = Math.ceil(n / c), w = Math.min((box.clientWidth - 40 - gap * (c - 1)) / c, ((box.clientHeight - 16 - gap * (rows - 1)) / rows) * a); if (w > best.w) best = { w, c }; }
+    box.style.gridTemplateColumns = `repeat(${best.c || 1}, ${Math.floor(best.w)}px)`;
+    $$('button', box).forEach(b => { b.style.height = Math.floor(best.w / a) + 'px'; });
+  },
+  keep() { if (CURRENT !== 'retake') return; Timers.retake.stop(); Cam.stop(); nextStage('shoot'); },
+  confirm() {
+    if (CURRENT !== 'retake') return;
+    if (!this.sel.size) return this.keep();
+    Timers.retake.stop(); const redo = [...this.sel].sort((a, b) => a - b); show('shoot'); runShoot(redo);
+  }
+};
 
 function nextStage(from) {
   const s = EV.session;
@@ -2336,6 +2553,18 @@ function nextStage(from) {
   if ((from === 'shoot' || from === 'adjust') && s.editOn) return Ed.open();
   return openShare();
 }
+
+/* Back goes one step back and keeps the guest's work; it is hidden when there is nowhere to go */
+function prevStage(from) {
+  const s = EV.session, all = [canRetake() && 'retake', s.adjustOn && 'adjust', s.editOn && 'edit', 'share'].filter(Boolean);
+  return all[all.indexOf(from) - 1] || null;
+}
+function goBack(from) {
+  const to = prevStage(from); if (CURRENT !== from || !to) return;
+  stopTimers(); if (from === 'edit') Ed.select(null);
+  ({ retake: Retake, adjust: Adj, edit: Ed })[to].open();
+}
+const syncBack = id => $(`#${id} .back`).classList.toggle('hidden', !prevStage(id));
 
 async function autoCrop(shot, slot) {
   const base = { cx: shot.width / 2, cy: shot.height / 2, z: 1 };
@@ -2355,7 +2584,7 @@ async function autoCrop(shot, slot) {
 const Adj = {
   i: 0,
   open() {
-    this.i = 0; show('adjust');
+    this.i = 0; show('adjust'); syncBack('adjust');
     $('#adjust .auto').classList.toggle('hidden', !('FaceDetector' in window));
     Timers.adjust.start(EV.session.adjustSecs, () => this.finish());
     requestAnimationFrame(() => { this.layout(); this.select(0); });
@@ -2364,9 +2593,9 @@ const Adj = {
   get L() { return LAYOUTS[Sess.layoutId]; },
   layout() {
     if (!Sess) return;
-    const ed = $('#adjust .editor'), wrap = $('#adjust .ewrap'), tools = $('#adjust .tools');
+    const ed = $('#adjust .editor'), wrap = $('#adjust .ewrap'), gap = 14;
     const s = this.L.slots[this.i], a = s[2] / s[3];
-    const W = ed.clientWidth - 10, H = ed.clientHeight - tools.offsetHeight - 30;
+    const W = ed.clientWidth - 2 * ($('#adjust .left').offsetWidth + gap), H = ed.clientHeight - ['up', 'down', 'zoombox'].reduce((n, c) => n + $('#adjust .' + c).offsetHeight + gap, 0);
     let w = W, h = W / a; if (h > H) { h = H; w = H * a; }
     wrap.style.width = w + 'px'; wrap.style.height = h + 'px';
     const cv = $('canvas', wrap), dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -2377,8 +2606,8 @@ const Adj = {
   },
   select(i) {
     this.i = (i + this.L.slots.length) % this.L.slots.length;
-    $('#adjust .zoom').value = Sess.crops[this.i].z;
-    $('#adjust .next').textContent = this.i === this.L.slots.length - 1 ? 'Finish ›' : 'Next ›';
+    const n = this.L.slots.length;
+    $('#adjust .which').textContent = n > 1 ? `Photo ${this.i + 1} of ${n} · tap the strip to switch` : '';
     this.layout();
   },
   draw() {
@@ -2387,6 +2616,12 @@ const Adj = {
     ctx.drawImage(shot, r.x, r.y, r.w, r.h, 0, 0, cv.width, cv.height);
     const centered = Math.abs(r.cx - shot.width / 2) < 1 && Math.abs(r.cy - shot.height / 2) < 1;
     $('#adjust .cross').classList.toggle('snap', centered);
+    // an arrow is off when the photo can't move further that way (the photo moves the way the arrow points)
+    const can = { left: r.cx < shot.width - r.w / 2 - 0.5, right: r.cx > r.w / 2 + 0.5, up: r.cy < shot.height - r.h / 2 - 0.5, down: r.cy > r.h / 2 + 0.5 };
+    for (const k in can) $(`#adjust .arrow.${k}`).disabled = !can[k];
+    const noX = !can.left && !can.right, noY = !can.up && !can.down;
+    $('#adjust .zlabel span').textContent = c.z.toFixed(2) + '×' + (noX && noY ? ' · zoom in to move the photo' : noY ? ' · zoom in to move up or down' : noX ? ' · zoom in to move left or right' : '');
+    this.wheel.set(c.z);
   },
   async drawSide() {
     const box = $('#adjust .side .strip'), cv = $('canvas', box);
@@ -2402,58 +2637,34 @@ const Adj = {
       h.onclick = () => this.select(j); box.appendChild(h);
     });
   },
-  normalize(snap = true) {
-    const shot = Sess.shots[this.i], c = Sess.crops[this.i];
-    c.z = clamp(c.z, 1, 3);
-    const r = cropRect(shot, this.L.slots[this.i], c); c.cx = r.cx; c.cy = r.cy;
-    if (snap) {
-      if (Math.abs(c.cx - shot.width / 2) < shot.width * 0.015) c.cx = shot.width / 2;
-      if (Math.abs(c.cy - shot.height / 2) < shot.height * 0.015) c.cy = shot.height / 2;
-      const r2 = cropRect(shot, this.L.slots[this.i], c); c.cx = r2.cx; c.cy = r2.cy;
-    }
-    $('#adjust .zoom').value = c.z;
+  move(dx, dy) {
+    if (!Sess || CURRENT !== 'adjust') return;
+    const c = Sess.crops[this.i], r = cropRect(Sess.shots[this.i], this.L.slots[this.i], c);
+    c.cx = r.cx - dx * r.w * 0.02; c.cy = r.cy - dy * r.w * 0.02; this.draw();
   },
   bind() {
-    const wrap = $('#adjust .ewrap'), pts = new Map(); let raf = 0;
-    const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => this.draw()); };
-    wrap.addEventListener('pointerdown', e => { wrap.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
-    wrap.addEventListener('pointermove', e => {
-      if (!pts.has(e.pointerId) || !Sess) return;
-      const prev = [...pts.values()].map(p => ({ ...p }));
-      const old = pts.get(e.pointerId); const dx = e.clientX - old.x, dy = e.clientY - old.y;
-      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      const shot = Sess.shots[this.i], c = Sess.crops[this.i], r = cropRect(shot, this.L.slots[this.i], c), k = r.w / wrap.clientWidth;
-      if (pts.size === 1) { c.cx -= dx * k; c.cy -= dy * k; }
-      else {
-        const now = [...pts.values()];
-        const d0 = Math.hypot(prev[0].x - prev[1].x, prev[0].y - prev[1].y), d1 = Math.hypot(now[0].x - now[1].x, now[0].y - now[1].y);
-        if (d0 > 0) c.z *= d1 / d0;
-        c.cx -= dx * k / 2; c.cy -= dy * k / 2;
-      }
-      this.normalize(); redraw();
-    });
-    const up = e => { if (pts.delete(e.pointerId) && pts.size === 0) this.drawSide(); };
-    wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
-    wrap.addEventListener('wheel', e => { e.preventDefault(); Sess.crops[this.i].z *= Math.exp(-e.deltaY * 0.0015); this.normalize(false); redraw(); clearTimeout(this._w); this._w = setTimeout(() => this.drawSide(), 300); }, { passive: false });
-    $('#adjust .zoom').addEventListener('input', e => { Sess.crops[this.i].z = +e.target.value; this.normalize(false); redraw(); });
-    $('#adjust .zoom').addEventListener('change', () => this.drawSide());
-    $('#adjust .center').onclick = () => { const s = Sess.shots[this.i]; Object.assign(Sess.crops[this.i], { cx: s.width / 2, cy: s.height / 2 }); this.normalize(); this.draw(); this.drawSide(); };
-    $('#adjust .reset').onclick = () => { Sess.crops[this.i] = { ...Sess.crops0[this.i] }; this.normalize(false); this.draw(); this.drawSide(); };
-    $('#adjust .auto').onclick = async () => { const keep = EV.session.autoCenter; EV.session.autoCenter = true; Sess.crops[this.i] = await autoCrop(Sess.shots[this.i], this.L.slots[this.i]); EV.session.autoCenter = keep; this.normalize(false); this.draw(); this.drawSide(); };
-    $('#adjust .prev').onclick = () => this.select(this.i - 1);
-    $('#adjust .next').onclick = () => { if (this.i === this.L.slots.length - 1) this.finish(); else this.select(this.i + 1); };
+    const side = () => { if (Sess && CURRENT === 'adjust') this.drawSide(); };
+    for (const [k, dx, dy] of [['left', -1, 0], ['right', 1, 0], ['up', 0, -1], ['down', 0, 1]]) bindHold($(`#adjust .arrow.${k}`), () => this.move(dx, dy), side);
+    this.wheel = bindWheel($('#adjust .wheel'), z => { if (!Sess || CURRENT !== 'adjust') return; Sess.crops[this.i].z = clamp(z, 1, 3); this.draw(); clearTimeout(this._w); this._w = setTimeout(side, 200); });
+    $('#adjust .center').onclick = () => { const s = Sess.shots[this.i]; Object.assign(Sess.crops[this.i], { cx: s.width / 2, cy: s.height / 2 }); this.draw(); this.drawSide(); };
+    $('#adjust .reset').onclick = () => { Sess.crops[this.i] = { ...Sess.crops0[this.i] }; this.draw(); this.drawSide(); };
+    $('#adjust .auto').onclick = async () => { const keep = EV.session.autoCenter; EV.session.autoCenter = true; Sess.crops[this.i] = await autoCrop(Sess.shots[this.i], this.L.slots[this.i]); EV.session.autoCenter = keep; this.draw(); this.drawSide(); };
+    $('#adjust .back').onclick = () => goBack('adjust');
     $('#adjust .done').onclick = () => this.finish();
   }
 };
 
 /* ---------- SHARE ---------- */
 async function openShare() {
+  const S = Sess; if (!S || S.composing) return; S.composing = true; // ignore a second tap while the photo is put together
   stopTimers();
-  Sess.gallery = !!EV.sharing.defGallery; Sess.link = !!EV.sharing.defLink;
-  Sess.final = await composeFinal({ layoutId: Sess.layoutId, shots: Sess.shots, crops: Sess.crops, filter: Sess.filter, stickers: Sess.stickers, frameId: Sess.frameId, ev: EV, scale: 1 });
-  Sess.finalURL = Sess.final.toDataURL('image/jpeg', 0.92);
+  if (!S.asked) { S.gallery = !!EV.sharing.defGallery; S.link = !!EV.sharing.defLink; }
+  try { S.final = await composeFinal({ layoutId: Sess.layoutId, shots: Sess.shots, crops: Sess.crops, filter: Sess.filters, stickers: Sess.stickers, frameId: Sess.frameId, ev: EV, scale: 1 });
+  } finally { S.composing = false; }
+  if (Sess !== S) return; // the guest left meanwhile
+  S.finalURL = S.final.toDataURL('image/jpeg', 0.92);
   if (!EV.sharing.ask) return finalize();
-  show('share');
+  S.asked = true; show('share'); syncBack('share');
   $('#share .final').src = Sess.finalURL;
   const sync = () => $$('#share .opt').forEach(o => o.classList.toggle('on', !!Sess[o.dataset.k]));
   $$('#share .opt').forEach(o => o.onclick = () => { Sess[o.dataset.k] = !Sess[o.dataset.k]; sync(); });
@@ -2461,37 +2672,52 @@ async function openShare() {
   Timers.share.start(EV.sharing.shareSecs || EV.session.shareSecs, finalize);
 }
 
+const NOT_SAVED = '⚠️ The booth is out of storage, so this photo was not saved.<br><small>Please tell our staff before you leave.</small>';
+/* running number per event on this tablet; never goes back, even when photos are deleted */
+async function nextSeq(eventId) {
+  const all = LS.get('pb.seq', {}), old = (await DB.all('photos')).filter(r => r.eventId === eventId);
+  const n = Math.max(all[eventId] || 0, old.length, ...old.map(r => r.seq || 0)) + 1;
+  all[eventId] = n; LS.set('pb.seq', all); return n;
+}
 async function finalize() {
   if (!Sess || Sess.finalizing) return; Sess.finalizing = true;
+  const S = Sess, mine = () => Sess === S && CURRENT === 'done'; // false once this guest has left, even if the next guest is on this screen
   stopTimers();
-  let code; do { code = makeCode(); } while (await DB.get('photos', code));
   const dev = Device.get();
-  const rec = { code, eventId: EV.id, eventName: EV.name, time: Date.now(), layout: Sess.layoutId, gallery: Sess.gallery, link: Sess.link, status: dev.scriptUrl ? 'pending' : 'local' };
-  await DB.put('assets', Sess.finalURL, 'p_' + code);
-  await DB.put('photos', rec);
+  const rec = { code: makeCode(), eventId: EV.id, eventName: EV.name, time: Date.now(), layout: Sess.layoutId, gallery: Sess.gallery, link: Sess.link, status: dev.scriptUrl ? 'pending' : 'local' };
+  let saved = true;
+  try {
+    while (await DB.get('photos', rec.code)) rec.code = makeCode();
+    rec.seq = await nextSeq(EV.id);
+    await DB.put('assets', S.finalURL, 'p_' + rec.code);
+    await DB.put('photos', rec);
+  } catch (e) { // most likely the tablet is full: carry on so the booth never gets stuck
+    console.warn(e); saved = false; DB.del('assets', 'p_' + rec.code).catch(() => { });
+  }
+  if (Sess !== S) { if (saved) Uploader.kick(); return; }
   const D = $('#done'), info = $('.info', D), msg = $('.msg', D), qr = $('.qr', D), sp = $('.spinner', D);
   show('done');
-  $('.final', D).src = Sess.finalURL;
+  $('.final', D).src = S.finalURL;
   $('.dtitle', D).textContent = 'Saving your photo…';
-  $('.code', D).innerHTML = `Photo code: <b>${code}</b>`;
+  $('.code', D).innerHTML = `Photo code: <b>${rec.code}</b>`;
   $('.print', D).classList.toggle('hidden', !dev.print);
-  const final = Sess.final, layoutId = Sess.layoutId;
+  const final = S.final, layoutId = S.layoutId;
   $('.print', D).onclick = () => printFinal(final, layoutId);
   qr.classList.add('hidden'); sp.classList.remove('hidden'); msg.textContent = ''; Timers.done.hide();
   const extra = rec.gallery ? '<br>Also added to the event gallery ✨' : '';
   if (dev.scriptUrl) {
     try {
-      const r = await Uploader.send(rec);
-      if (CURRENT !== 'done') return;
+      const r = await Uploader.send(rec, saved ? null : S.finalURL);
+      if (!mine()) return;
       if (rec.link && r.url) { qr.innerHTML = ''; qr.appendChild(qrCanvas(r.url)); qr.classList.remove('hidden'); msg.innerHTML = '📱 Scan to save your photo' + extra; }
       else if (rec.gallery) msg.innerHTML = 'Added to the event gallery ✨<br><small>Find it there later!</small>';
       else msg.innerHTML = 'Saved privately 🔒<br><small>Ask our staff with your code if you want a copy.</small>';
     } catch (e) {
-      console.warn(e);
-      msg.innerHTML = 'Your photo is saved on the booth 💾<br><small>It will upload automatically when the internet is back. Ask our staff with your code.</small>';
+      console.warn(e); if (!mine()) return;
+      msg.innerHTML = !saved ? NOT_SAVED : 'Your photo is saved on the booth 💾<br><small>It will upload automatically when the internet is back. Ask our staff with your code.</small>';
     }
-  } else msg.innerHTML = 'Saved on the booth 💾<br><small>Ask our staff with your code for a copy.</small>';
-  if (CURRENT !== 'done') return;
+  } else msg.innerHTML = !saved ? NOT_SAVED : 'Saved on the booth 💾<br><small>Ask our staff with your code for a copy.</small>';
+  if (!mine()) return;
   const album = EV.sharing.albumLink.trim();
   if (album && EV.sharing.albumOnDone && qr.classList.contains('hidden')) {
     try { qr.innerHTML = ''; qr.appendChild(qrCanvas(album)); qr.classList.remove('hidden'); msg.insertAdjacentHTML('beforeend', '<br>📁 Scan to open the event album'); } catch (e) { console.warn(e); }
@@ -2564,24 +2790,34 @@ async function callScript(payload, ms = 60000) {
 }
 const Uploader = {
   busy: false, inflight: new Set(),
-  async send(rec) {
+  /* unsaved = the photo itself, when the tablet had no room to store it */
+  async send(rec, unsaved = null) {
     this.inflight.add(rec.code);
+    const save = async () => { if (!unsaved) await DB.put('photos', rec); };
     try {
-      const data = await DB.get('assets', 'p_' + rec.code);
+      const data = unsaved || await DB.get('assets', 'p_' + rec.code);
+      if (!data) throw new Error('The photo file is missing on this tablet');
       const j = await callScript({ action: 'upload', eventId: rec.eventId, eventName: rec.eventName, code: rec.code, gallery: !!rec.gallery, link: !!rec.link,
-        filename: `${rec.code}_${new Date(rec.time).toISOString().slice(0, 19).replace(/[:T]/g, '-')}.jpg`, mime: 'image/jpeg', data: data.split(',')[1] });
+        filename: photoName(rec), mime: 'image/jpeg', data: data.split(',')[1] });
       Object.assign(rec, { status: 'uploaded', fileId: j.fileId, url: j.url, error: null });
-      await DB.put('photos', rec); return rec;
+      await save(); return rec;
     } catch (e) {
-      Object.assign(rec, { status: 'failed', error: String(e.message || e) }); await DB.put('photos', rec); throw e;
+      if (rec.status !== 'uploaded') { Object.assign(rec, { status: 'failed', error: String(e.message || e), tries: (rec.tries || 0) + 1 }); await save().catch(() => { }); }
+      throw e;
     } finally { this.inflight.delete(rec.code); }
   },
   async kick() {
     if (this.busy || !Device.get().scriptUrl || !navigator.onLine) return;
     this.busy = true;
     try {
-      const todo = (await DB.all('photos')).filter(r => r.status === 'pending' || r.status === 'failed').sort((a, b) => a.time - b.time);
-      for (const r of todo) { if (this.inflight.has(r.code)) continue; try { await this.send(r); } catch (e) { break; } }
+      const todo = (await DB.all('photos')).filter(r => r.status === 'pending' || r.status === 'failed').sort((a, b) => (a.tries || 0) - (b.tries || 0) || a.time - b.time);
+      let bad = 0; // photos that failed before go last, so one bad photo can't block the others
+      for (const { code } of todo) {
+        if (this.inflight.has(code)) continue;
+        const r = await DB.get('photos', code); if (!r || r.status === 'uploaded') continue; // deleted or sent meanwhile
+        try { await this.send(r); bad = 0; }
+        catch (e) { if (e.name === 'TypeError' || e.name === 'AbortError' || ++bad >= 3) break; } // no internet, or the script refuses everything
+      }
     } finally { this.busy = false; }
   }
 };
@@ -2626,11 +2862,12 @@ const EMOJIS = ['😍', '😂', '🥳', '😎', '🤪', '😘', '🥰', '😜', 
 const TEXT_COLORS = ['#ffffff', '#222222', '#e04848', '#f2a33a', '#f2d24b', '#3ddc84', '#3aa0f2', '#9b6bff', '#ff6fb5'];
 
 const Ed = {
-  tab: 'filters', sel: null, s: 1, z: 1, px: 0, py: 0, vpts: new Map(), textColor: '#ffffff',
+  tab: 'filters', fi: 0, sel: null, s: 1, z: 1, px: 0, py: 0, vpts: new Map(), textColor: '#ffffff',
   get L() { return LAYOUTS[Sess.layoutId]; },
   async open() {
-    Sess.history = []; this.sel = null; this.tab = 'filters'; this.z = 1; this.px = this.py = 0; this.vpts.clear();
-    show('edit');
+    if (Sess.filters.length !== this.L.slots.length) { Sess.history = []; Sess.filters = this.L.slots.map(() => 'none'); Sess.filterAll = false; }
+    this.fi = 0; this.sel = null; this.tab = 'filters'; this.z = 1; this.px = this.py = 0; this.vpts.clear();
+    show('edit'); syncBack('edit');
     Timers.edit.start(EV.session.editSecs, () => this.finish());
     await new Promise(r => requestAnimationFrame(r));
     this.layout(); this.renderTabs();
@@ -2683,6 +2920,15 @@ const Ed = {
       this.px += (e.clientX - old.x) / 2; this.py += (e.clientY - old.y) / 2;
       if (d0 > 0) this.zoomTo(this.z * d1 / d0, (now[0].x + now[1].x) / 2, (now[0].y + now[1].y) / 2);
     });
+    let tap = null; // a tap (not a drag or pinch) on a photo selects it in the Filters tab
+    pv.addEventListener('pointerdown', e => { tap = pts.size || this.sel != null || e.target.closest('.stk, .zoombar') ? null : { id: e.pointerId, x: e.clientX, y: e.clientY }; }, true);
+    pv.addEventListener('pointerup', e => {
+      const t = tap; tap = null;
+      if (!t || t.id !== e.pointerId || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || !Sess || CURRENT !== 'edit' || this.tab !== 'filters' || Sess.filterAll) return;
+      const r = $('#edit .stack').getBoundingClientRect(), k = this.s * this.z, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+      const i = this.L.slots.findIndex(s => x >= s[0] && x <= s[0] + s[2] && y >= s[1] && y <= s[1] + s[3]);
+      if (i >= 0 && i !== this.fi) this.pickPhoto(i);
+    });
     const up = e => pts.delete(e.pointerId);
     pv.addEventListener('pointerup', up); pv.addEventListener('pointercancel', up);
     pv.addEventListener('wheel', e => { e.preventDefault(); this.zoomTo(this.z * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
@@ -2693,7 +2939,7 @@ const Ed = {
   dpr() { return Math.min(2, devicePixelRatio || 1); },
   renderPhoto() {
     const c = $('#edit .photo'), x = c.getContext('2d'), k = this._k;
-    x.setTransform(k, 0, 0, k, 0, 0); drawPhotos(x, this.L, Sess.shots, Sess.crops, Sess.filter, k);
+    x.setTransform(k, 0, 0, k, 0, 0); drawPhotos(x, this.L, Sess.shots, Sess.crops, Sess.filters, k);
   },
   async renderFrame() {
     const k = this._k, fr = await renderFrame(EV, Sess.layoutId, Sess.frameId, k);
@@ -2728,10 +2974,10 @@ const Ed = {
     }
   },
   select(i) { this.sel = i; $$('#edit .stk').forEach(el => el.classList.toggle('sel', +el.dataset.i === i)); },
-  pushHist() { Sess.history.push(JSON.stringify({ stickers: Sess.stickers, filter: Sess.filter, frameId: Sess.frameId })); if (Sess.history.length > 60) Sess.history.shift(); },
+  pushHist() { Sess.history.push(JSON.stringify({ stickers: Sess.stickers, filters: Sess.filters, filterAll: Sess.filterAll, frameId: Sess.frameId })); if (Sess.history.length > 60) Sess.history.shift(); },
   undo() {
     const h = Sess.history.pop(); if (!h) return toast('Nothing to undo');
-    const o = JSON.parse(h); const fChanged = o.filter !== Sess.filter, frChanged = o.frameId !== Sess.frameId;
+    const o = JSON.parse(h); const fChanged = o.filters.join() !== Sess.filters.join(), frChanged = o.frameId !== Sess.frameId;
     Object.assign(Sess, o); this.sel = null;
     if (fChanged) this.renderPhoto(); if (frChanged) this.renderFrame();
     this.renderStickers(); this.renderTabs();
@@ -2749,18 +2995,47 @@ const Ed = {
     $('#edit .tabs').innerHTML = tabs.map(([k, n]) => `<button data-t="${k}" class="${k === this.tab ? 'on' : ''}">${n}</button>`).join('');
     $$('#edit .tabs button').forEach(b => b.onclick = () => { this.tab = b.dataset.t; this.renderTabs(); });
     const body = $('#edit .tabbody'); body.innerHTML = ''; body.scrollTop = 0;
-    this['tab_' + this.tab](body);
+    this['tab_' + this.tab](body); this.markPhoto();
   },
+  /* outline the photo the next filter will go on */
+  markPhoto() {
+    const m = $('#edit .fmark'), L = this.L, on = this.tab === 'filters' && L.slots.length > 1 && !Sess.filterAll, s = L.slots[this.fi];
+    m.classList.toggle('hidden', !on);
+    Object.assign(m.style, { left: s[0] / L.W * 100 + '%', top: s[1] / L.H * 100 + '%', width: s[2] / L.W * 100 + '%', height: s[3] / L.H * 100 + '%' });
+  },
+  pickPhoto(i) { this.fi = i; const b = $('#edit .tabbody'), y = b.scrollTop; this.renderTabs(); b.scrollTop = y; },
   tab_filters(body) {
+    const L = this.L, many = L.slots.length > 1, thumbs = [];
+    const paint = (c, i, fid) => {
+      const s = L.slots[i], shot = Sess.shots[i], r = cropRect(shot, s, Sess.crops[i]), x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(shot, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height); applyFilter(x, 0, 0, c.width, c.height, fid);
+    };
+    const thumb = (w, i) => { const s = L.slots[i], c = document.createElement('canvas'); c.width = w; c.height = Math.round(w * s[3] / s[2]); return c; };
+    if (many) {
+      const top = document.createElement('div'); top.className = 'fpick';
+      top.innerHTML = `<label class="fall"><input type="checkbox" ${Sess.filterAll ? 'checked' : ''}> Apply to all photos</label><div class="fhint">${Sess.filterAll ? 'The filter goes on every photo' : 'Tap a photo, then choose its filter'}</div><div class="fphotos"></div>`;
+      L.slots.forEach((s, i) => {
+        const b = document.createElement('button'), c = thumb(120, i); b.className = Sess.filterAll || i === this.fi ? 'on' : '';
+        paint(c, i, Sess.filters[i]); thumbs.push(c); b.append(c, String(i + 1)); b.onclick = () => { if (!Sess.filterAll) this.pickPhoto(i); };
+        $('.fphotos', top).appendChild(b);
+      });
+      $('input', top).onchange = e => {
+        this.pushHist(); Sess.filterAll = e.target.checked;
+        if (Sess.filterAll) { Sess.filters = L.slots.map(() => Sess.filters[this.fi]); this.renderPhoto(); }
+        this.pickPhoto(this.fi);
+      };
+      body.appendChild(top);
+    }
     const g = document.createElement('div'); g.className = 'chips'; body.appendChild(g);
-    const shot = Sess.shots[0], slot = this.L.slots[0], r = cropRect(shot, slot, Sess.crops[0]);
-    const tw = 260, th = Math.round(tw * slot[3] / slot[2]);
     for (const [k, f] of Object.entries(FILTERS)) {
-      const b = document.createElement('button'); b.className = 'chip' + (k === Sess.filter ? ' on' : '');
-      const c = document.createElement('canvas'); c.width = tw; c.height = th; const x = c.getContext('2d');
-      x.drawImage(shot, r.x, r.y, r.w, r.h, 0, 0, tw, th); applyFilter(x, 0, 0, tw, th, k);
+      const b = document.createElement('button'); b.className = 'chip' + (k === Sess.filters[this.fi] ? ' on' : '');
+      const c = thumb(260, this.fi); paint(c, this.fi, k);
       b.append(c, f.name);
-      b.onclick = () => { if (Sess.filter === k) return; this.pushHist(); Sess.filter = k; this.renderPhoto(); $$('.chip', g).forEach(x => x.classList.toggle('on', x === b)); };
+      b.onclick = () => {
+        if (Sess.filters[this.fi] === k) return;
+        this.pushHist(); Sess.filters = Sess.filters.map((old, i) => (Sess.filterAll || i === this.fi ? k : old));
+        this.renderPhoto(); thumbs.forEach((t, i) => paint(t, i, Sess.filters[i])); $$('.chip', g).forEach(x => x.classList.toggle('on', x === b));
+      };
       g.appendChild(b);
     }
   },
@@ -2833,7 +3108,7 @@ const Ed = {
     stack.addEventListener('pointerup', up); stack.addEventListener('pointercancel', up);
     $('#edit .undo').onclick = () => this.undo();
     $('#edit .clear').onclick = () => { if (!Sess.stickers.length) return; this.pushHist(); Sess.stickers = []; this.sel = null; this.renderStickers(); };
-    $('#edit .done').onclick = () => this.finish();
+    $('#edit .done').onclick = () => this.finish(); $('#edit .back').onclick = () => goBack('edit');
   }
 };
 
@@ -2966,13 +3241,21 @@ const Admin = {
   /* ----- SESSION ----- */
   t_session() {
     const s = EV.session;
-    return `<h2>Session</h2><p class="note">How a guest session flows: layout → photos → center → edit → share → QR.</p>
+    return `<h2>Session</h2><p class="note">How a guest session flows: live preview → photos → retake → center → edit → share → QR.</p>
     <h3>Layouts guests can choose</h3>
     <div class="layoutsel">${Object.entries(LAYOUTS).map(([k, L]) => `<label><input type="checkbox" data-evlist="session.layouts" value="${k}" ${s.layouts.includes(k) ? 'checked' : ''}> ${L.name} <small style="color:#8e95a3">${L.desc}</small></label>`).join('')}</div>
-    ${row('Default layout', evIn.select('session.defLayout', s.layouts.map(k => [k, LAYOUTS[k].name])), 'Highlighted first. If only one layout is on, guests skip this screen.')}
+    ${row('Default layout', evIn.select('session.defLayout', s.layouts.map(k => [k, LAYOUTS[k].name])), 'Highlighted first. If only one layout is on, guests just see the live preview.')}
     <h3>Taking photos</h3>
     ${row('Countdown (seconds)', evIn.num('session.countdown', 1, 10))}${row('Pause between photos (s)', evIn.num('session.between', 0.5, 6, 0.5))}
     ${row('Sounds', devIn.check('sound', 'Countdown beeps & shutter'))}
+    <h3>Camera framing</h3><p class="note">Only the bright area is used, in the live view and in every photo. Saved for this event.</p>
+    <div class="framing"><div class="fview"><video playsinline muted class="hidden"></video><div class="fbox hidden"></div><div class="fmsg">Tap “Show camera” to set the framing</div></div>
+    <div class="fsharp"></div></div>
+    <div class="fctl"><div class="z"><b>Zoom</b> <span class="fz"></span><div class="wheel" style="margin-top:8px"><div class="ridges"></div><div class="shade"></div><input type="range" aria-label="Zoom" min="1" max="2.5" step="0.01" value="1"></div></div>
+    <div><b>Move the bright area</b><div class="arrows"><button class="arrow left" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow right" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="arrow up" aria-label="Move up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button class="arrow down" aria-label="Move down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div></div></div>
+    <div class="inline"><button class="ab pri" data-a="framecam">Show camera</button><button class="ab" data-a="framereset">Reset framing</button></div>
+    <h3>Retake stage</h3>
+    ${row('Enabled', evIn.check('session.retakeOn', 'Let guests redo photos, once'))}${row('Time limit (s)', evIn.num('session.retakeSecs', 5, 120))}
     <h3>Center photos stage</h3>
     ${row('Enabled', evIn.check('session.adjustOn', 'Let guests reposition / zoom each photo'))}${row('Time limit (s)', evIn.num('session.adjustSecs', 5, 180))}
     ${row('Auto-center on faces', evIn.check('session.autoCenter', 'When the browser supports face detection'))}
@@ -2982,6 +3265,27 @@ const Admin = {
     ${row('Share screen (s)', evIn.num('session.shareSecs', 5, 120), 'Continues with the selected options when time runs out.')}
     ${row('QR screen (s)', evIn.num('session.doneSecs', 10, 300), 'Then returns to the front page.')}
     ${row('Idle on layout screen (s)', evIn.num('session.idleSecs', 15, 600), 'Shows “Still there?” then returns to the front page and turns the camera off.')}`;
+  },
+  after_session(m) {
+    this.fwheel = bindWheel($('.fctl .wheel', m), z => this.setFraming({ z: Math.round(z * 100) / 100 }));
+    const flip = Device.get().mirrorPreview ? -1 : 1; // the picture is shown the way guests see it
+    for (const [k, dx, dy] of [['left', -flip, 0], ['right', flip, 0], ['up', 0, -1], ['down', 0, 1]]) {
+      bindHold($(`.fctl .arrow.${k}`, m), () => { const f = EV.session.framing; this.setFraming({ x: clamp(f.x + dx * 5, -100, 100), y: clamp(f.y + dy * 5, -100, 100) }); });
+    }
+    this.paintFraming();
+  },
+  setFraming(p) { Object.assign(EV.session.framing, p); if (EV.session.framing.z <= 1) Object.assign(EV.session.framing, { x: 0, y: 0 }); this.paintFraming(); clearTimeout(this._fs); this._fs = setTimeout(saveEV, 200); },
+  paintFraming() {
+    const m = $('#admin main'), v = $('.fview video', m); if (!v) return;
+    const f = EV.session.framing, res = { '720': [1280, 720], '4k': [3840, 2160] }[Device.get().res] || [1920, 1080];
+    const W = v.videoWidth || res[0], H = v.videoHeight || res[1], F = camFrame(W, H), mirror = Device.get().mirrorPreview, on = f.z > 1;
+    $('.fview', m).style.aspectRatio = W + '/' + H; v.style.transform = mirror ? 'scaleX(-1)' : '';
+    Object.assign($('.fbox', m).style, { left: (mirror ? W - F.x - F.w : F.x) / W * 100 + '%', top: F.y / H * 100 + '%', width: F.w / W * 100 + '%', height: F.h / H * 100 + '%' });
+    const x = mirror ? -f.x : f.x, can = { left: on && x > -100, right: on && x < 100, up: on && f.y > -100, down: on && f.y < 100 };
+    for (const k in can) $(`.fctl .arrow.${k}`, m).disabled = !can[k];
+    $('.fz', m).textContent = f.z.toFixed(2) + '×' + (on ? '' : ' · zoom in to move'); this.fwheel.set(f.z);
+    const slots = { Strips: LAYOUTS.strip3.slots[0], Grid: LAYOUTS.grid.slots[0], Duo: LAYOUTS.duo.slots[0], Single: LAYOUTS.single.slots[0] };
+    $('.fsharp', m).innerHTML = '<b>Print sharpness</b>' + Object.entries(slots).map(([n, s]) => { const ok = Math.max(s[2] / F.w, s[3] / F.h) <= 1.001; return `<div><span>${n}</span><b style="color:${ok ? '#8fe3b0' : '#f3d27a'}">${ok ? 'Sharp' : 'A bit soft'}</b></div>`; }).join('') + `<small style="color:#b3bac8">Using ${Math.round(F.w)} × ${Math.round(F.h)} of ${W} × ${H}</small>`;
   },
   /* ----- SHARING ----- */
   async t_sharing() {
@@ -3119,14 +3423,14 @@ const Admin = {
       case 'img': {
         const f = await pickFile('image/*'); if (!f) return;
         const old = getPath(EV, b.dataset.p); const k = await fileToAsset(f, 2560, b.dataset.p === 'design.logo');
-        setPath(EV, b.dataset.p, k); saveEV(); if (old) Assets.remove(old); applyTheme(); return this.render();
+        setPath(EV, b.dataset.p, k); saveEV(); if (old) await Assets.release(old); applyTheme(); return this.render();
       }
-      case 'rmimg': { const old = getPath(EV, b.dataset.p); setPath(EV, b.dataset.p, null); saveEV(); Assets.remove(old); applyTheme(); return this.render(); }
+      case 'rmimg': { const old = getPath(EV, b.dataset.p); setPath(EV, b.dataset.p, null); saveEV(); await Assets.release(old); applyTheme(); return this.render(); }
       case 'sticker': {
         const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
         inp.onchange = async () => { for (const f of inp.files) EV.stickers.push(await fileToAsset(f, 800, true)); saveEV(); this.render(); }; inp.click(); return;
       }
-      case 'rmsticker': EV.stickers = EV.stickers.filter(k => k !== b.dataset.k); saveEV(); Assets.remove(b.dataset.k); return this.render();
+      case 'rmsticker': EV.stickers = EV.stickers.filter(k => k !== b.dataset.k); saveEV(); await Assets.release(b.dataset.k); return this.render();
       case 'newset': { const d = Device.get(); const s = { id: 'fs_' + uid(), name: 'My frame set ' + (d.frameSets.length + 1), frames: {} }; d.frameSets.push(s); Device.save(); EV.frames.custom.push(s.id); saveEV(); return this.render(); }
       case 'delset': {
         if (!twoStep('Delete set? Tap again')) return;
@@ -3149,8 +3453,8 @@ const Admin = {
       }
       case 'retryall': toast('Uploading…'); await Uploader.kick(); toast('Upload check finished'); return this.render();
       case 'retry': { const r = await DB.get('photos', code); try { await Uploader.send(r); toast('Uploaded ✓'); } catch (er) { toast('Upload failed: ' + er.message); } return this.render(); }
-      case 'dl': return downloadDataURL(await DB.get('assets', 'p_' + code), `${code}.jpg`);
-      case 'dlall': for (const r of this._gal || []) { downloadDataURL(await DB.get('assets', 'p_' + r.code), `${r.eventName}_${r.code}.jpg`); await sleep(400); } return;
+      case 'dl': return this.savePhoto(await DB.get('photos', code));
+      case 'dlall': for (const r of this._gal || []) { await this.savePhoto(r); await sleep(400); } return;
       case 'qr': { const r = await DB.get('photos', code); return this.qrModal('Photo ' + code, r.url); }
       case 'galqr': {
         const out = $('#pingres'); out.textContent = 'Getting gallery link…';
@@ -3191,9 +3495,21 @@ const Admin = {
         try { Cam.stop(); await Cam.start(); v.classList.remove('hidden'); v.style.transform = Device.get().mirrorPreview ? 'scaleX(-1)' : ''; await Cam.attach(v); const t = Cam.stream.getVideoTracks()[0]; out.textContent = `${t.usbName || t.label} · ${v.videoWidth}×${v.videoHeight}`; }
         catch (er) { out.textContent = '✕ ' + camErrorText(er); } return;
       }
+      case 'framecam': {
+        const v = $('#admin .fview video'), box = $('#admin .fview .fbox'), msg = $('#admin .fview .fmsg');
+        if (!v.classList.contains('hidden')) { Cam.stop(); v.classList.add('hidden'); box.classList.add('hidden'); msg.textContent = 'Tap “Show camera” to set the framing'; msg.classList.remove('hidden'); b.textContent = 'Show camera'; return; }
+        msg.textContent = 'Starting camera…'; b.disabled = true;
+        try {
+          Cam.stop(); await Cam.start(); if (!v.isConnected) { Cam.stop(); return; }
+          await Cam.attach(v); v.classList.remove('hidden'); box.classList.remove('hidden'); msg.classList.add('hidden'); b.textContent = 'Hide camera'; this.paintFraming();
+        } catch (er) { msg.textContent = '✕ ' + camErrorText(er); } finally { b.disabled = false; }
+        return;
+      }
+      case 'framereset': return this.setFraming({ z: 1, x: 0, y: 0 });
       case 'stopcam': Cam.stop(); $('#admin video').classList.add('hidden'); return;
     }
   },
+  async savePhoto(r) { const d = await DB.get('assets', 'p_' + r.code); if (d) downloadDataURL(d, photoName(r)); else toast(`Photo ${r.code} is missing on this tablet`); },
   async keepScroll() { const m = $('#admin main'), y = m.scrollTop; await this.render(); m.scrollTop = y; },
   qrModal(title, url) {
     const m = $('#modal'), c = $('.card', m);
@@ -3248,6 +3564,7 @@ const Admin = {
 
 /* ================= BOOT ================= */
 (function boot() {
+  Timers.retake = makeTimer($('#retake .timer'));
   Timers.adjust = makeTimer($('#adjust .timer'));
   Timers.edit = makeTimer($('#edit .timer'));
   Timers.share = makeTimer($('#share .timer'));
@@ -3259,13 +3576,16 @@ const Admin = {
 
   $('#attract').addEventListener('click', () => startSession());
   $('#layouts .back').onclick = goAttract;
+  new ResizeObserver(() => { if (CURRENT === 'layouts' && LayPv.k) LayPv.layout(); }).observe($('#layouts .box')); // also fires when the layout cards finish loading
+  $('#layouts .use').onclick = () => { if (CURRENT === 'layouts') chooseLayout(LayPv.k); };
   $$('#shoot .back').forEach(b => b.onclick = goAttract);
-  $('#share .finish').onclick = finalize;
+  $('#share .finish').onclick = finalize; $('#share .back').onclick = () => goBack('share');
+  $('#retake .done').onclick = () => Retake.confirm();
   $('#done .close').onclick = goAttract;
   bindPeel(); Adj.bind(); Ed.bind(); Admin.bind();
 
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
-    if (CURRENT === 'shoot') { layoutVideo(); } if (CURRENT === 'adjust') Adj.layout(); if (CURRENT === 'edit') Ed.layout();
+    if (CURRENT === 'shoot') { layoutVideo(); } if (CURRENT === 'retake') Retake.layout(); if (CURRENT === 'adjust') Adj.layout(); if (CURRENT === 'edit') Ed.layout();
   }, 150); });
   $('#shoot video').addEventListener('loadedmetadata', layoutVideo);
   document.addEventListener('contextmenu', e => { if (!e.target.closest('#admin')) e.preventDefault(); });

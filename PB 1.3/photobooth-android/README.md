@@ -37,6 +37,15 @@ Upload the new files to the same GitHub repository and let **Build APK** run aga
 
 **Updating from the first version (1.0) to 1.1:** 1.0 was signed with a temporary key, so Android won't install 1.1 over it. In the old app, use **Admin → Events → Export** (and **Gallery → Download all** if you want the photos), uninstall it, install 1.1, then **Import**. After that, new versions install over the old one and keep your data.
 
+## New in 1.4
+
+- **Live preview start:** guests see themselves inside the frame, then **Tap to start** or **Back**. Events with one layout show it too.
+- **Retake:** guests can redo the photos they tap, once, within 20 seconds (Admin → Session → Retake stage).
+- **Centering:** arrows move the photo and a wheel zooms it.
+- **Camera framing:** Admin → Session → Camera framing. Tap **Show camera**, zoom with the wheel, then move the bright area with the arrows. Saved for each event.
+- **Filters:** one photo at a time, or tick **Apply to all photos**.
+- **File names:** `EventName_012_CODE.jpg` in Google Drive and on the tablet. The number counts up for each event on each tablet.
+
 ## OBSBOT (USB camera)
 
 1. Plug the OBSBOT into the tablet, then open the app.

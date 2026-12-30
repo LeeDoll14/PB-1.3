@@ -64,7 +64,7 @@ If the OBSBOT doesn't appear in the list, the tablet's browser doesn't support U
 1. **Events → ＋ New event**, or **Duplicate** a past one.
 2. **Front page:** title, date, colors, fonts, background, logo, and event stickers.
 3. **Frames:** pick which borders to offer and the default. Set the motif colors, or add your own frame set.
-4. **Session:** layouts, countdown and timers.
+4. **Session:** layouts, countdown, camera framing, retake and timers.
 5. **Sharing:** guest choices and defaults. Use **Event gallery QR** for a printable table card.
 6. **Events tab:** copy the **booth link** and open it on the tablet. A refresh always returns to this event.
 
