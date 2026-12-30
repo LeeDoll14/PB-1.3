@@ -63,12 +63,18 @@ button{cursor:pointer}
 #peel .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(255,255,255,.75)}
 
 /* layout select */
-#layouts .grid{flex:1;display:flex;flex-wrap:wrap;align-content:center;align-items:flex-end;justify-content:center;gap:2.5vmin;padding:2vmin 3vmin 5vmin;overflow:auto}
+#layouts .body{flex:1;display:flex;gap:3vmin;padding:0 3vmin 3vmin;min-height:0}
+#layouts .live{flex:1;display:flex;flex-direction:column;align-items:center;gap:1.5vmin;min-width:0;min-height:0}
+#layouts .live .box{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+#layouts .live canvas{border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#layouts .live .status{min-height:1.3em;opacity:.75;font-size:clamp(12px,1.9vmin,20px);text-align:center}
+#layouts > video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#layouts .grid{flex:1;display:flex;flex-wrap:wrap;align-content:safe center;align-items:flex-end;justify-content:center;gap:2vmin;padding:1vmin;overflow:auto;min-width:0;min-height:0}
 .lcard{background:rgba(255,255,255,.55);border:3px solid transparent;border-radius:22px;padding:2vmin;display:flex;flex-direction:column;align-items:center;gap:1.4vmin;
   box-shadow:0 8px 24px rgba(0,0,0,.1);transition:transform .12s}
 .lcard:active{transform:scale(.96)}
-.lcard.def{border-color:var(--accent)}
-.lcard canvas{height:auto;width:auto;max-height:min(34vh,300px);max-width:24vw;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.lcard.sel{border-color:var(--accent);background:rgba(255,255,255,.9)}
+.lcard canvas{height:auto;width:auto;max-height:min(24vh,220px);max-width:16vw;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .lcard b{font-size:clamp(15px,2.3vmin,24px)}
 .lcard small{opacity:.7;font-size:clamp(12px,1.7vmin,17px)}
 
@@ -121,6 +127,15 @@ button{cursor:pointer}
 #edit .stack > canvas{position:absolute;inset:0;width:100%;height:100%}
 #edit .stack .guard{pointer-events:none}
 #edit .stickers{position:absolute;inset:0;overflow:hidden}
+#edit .fmark{position:absolute;pointer-events:none;outline:calc(4px*var(--uz,1)) solid var(--accent);box-shadow:0 0 0 calc(6px*var(--uz,1)) rgba(255,255,255,.8)}
+.fpick{display:flex;flex-direction:column;gap:1vmin;margin-bottom:2vmin}
+.fall{display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(15px,2.2vmin,22px);min-height:44px;cursor:pointer}
+.fall input{width:28px;height:28px;accent-color:var(--accent)}
+.fhint{opacity:.7;font-size:clamp(12px,1.7vmin,17px)}
+.fphotos{display:flex;gap:1.2vmin}
+.fphotos button{flex:0 1 110px;min-width:0;border:3px solid transparent;border-radius:12px;background:rgba(127,127,127,.2);padding:4px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fphotos button.on{border-color:var(--accent)}
+.fphotos canvas{width:100%;max-height:90px;object-fit:contain;border-radius:6px}
 .stk{position:absolute;transform-origin:center;touch-action:none;line-height:1;white-space:nowrap;cursor:grab}
 .stk img{display:block;height:100%;width:auto;pointer-events:none}
 .stk.sel{outline:2px dashed rgba(255,255,255,.95);outline-offset:6px;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
@@ -245,6 +260,9 @@ button{cursor:pointer}
 #modal .card canvas{width:260px;height:260px;image-rendering:pixelated}
 
 @media (max-aspect-ratio: 1/1){
+  #layouts .body{flex-direction:column}
+  #layouts .grid{flex:0 0 auto;max-height:36vh}
+  .lcard canvas{max-height:12vh}
   #adjust .body,#edit .body{flex-direction:column}
   #adjust .side{width:auto;height:24vh;flex-direction:row}
   #edit .panel{width:auto;height:36vh}
@@ -298,10 +316,14 @@ button{cursor:pointer}
 <!-- LAYOUT PICK -->
 <section id="layouts" class="screen">
   <div class="bar">
-    <div><h2>Choose your layout</h2><div class="hint">Tap one to start the camera</div></div>
+    <div><h2>Choose your layout</h2><div class="hint">Tap a layout to try it with the live camera</div></div>
     <div class="right"><button class="btn ghost sm back">✕ Cancel</button></div>
   </div>
-  <div class="grid"></div>
+  <div class="body">
+    <div class="live"><div class="box"><canvas></canvas></div><div class="status"></div><button class="btn use">Use this layout ›</button></div>
+    <div class="grid"></div>
+  </div>
+  <video playsinline muted autoplay></video>
 </section>
 
 <!-- SHOOT -->
@@ -348,7 +370,7 @@ button{cursor:pointer}
   <div class="body">
     <div class="pv"><div class="zoombar"><button data-z="out">−</button><button data-z="fit">Fit</button><button data-z="in">＋</button></div><div class="stack">
       <canvas class="photo"></canvas><canvas class="frame"></canvas>
-      <div class="stickers"></div><canvas class="guard"></canvas>
+      <div class="stickers"></div><canvas class="guard"></canvas><div class="fmark hidden"></div>
     </div></div>
     <div class="panel">
       <div class="tabs"></div>
@@ -2037,7 +2059,7 @@ function cropRect(shot, slot, crop) {
   return { x: cx - w / 2, y: cy - h / 2, w, h, cx, cy };
 }
 
-/* draw photos (cropped + filtered) into a ctx already scaled to layout units */
+/* draw photos (cropped + filtered) into a ctx already scaled to layout units; filter is one id, or a list with one id per photo */
 function drawPhotos(ctx, L, shots, crops, filter, scale) {
   ctx.fillStyle = '#ddd'; ctx.fillRect(0, 0, L.W, L.H);
   L.slots.forEach((s, i) => {
@@ -2046,7 +2068,10 @@ function drawPhotos(ctx, L, shots, crops, filter, scale) {
     const r = cropRect(shot, s, crops[i]);
     ctx.drawImage(shot, r.x, r.y, r.w, r.h, s[0], s[1], s[2], s[3]);
   });
-  if (filter && filter !== 'none') for (const s of L.slots) applyFilter(ctx, Math.floor(s[0] * scale), Math.floor(s[1] * scale), Math.ceil(s[2] * scale), Math.ceil(s[3] * scale), filter);
+  L.slots.forEach((s, i) => {
+    const x = Math.floor(s[0] * scale), y = Math.floor(s[1] * scale); // round outwards so no unfiltered line is left at the edges
+    applyFilter(ctx, x, y, Math.ceil((s[0] + s[2]) * scale) - x, Math.ceil((s[1] + s[3]) * scale) - y, Array.isArray(filter) ? filter[i] : filter);
+  });
 }
 
 async function drawSticker(ctx, st) {
@@ -2237,10 +2262,10 @@ function camErrorText(e) {
 
 /* ---------- session ---------- */
 let Sess = null, shootToken = 0;
-function newSession() { return { layoutId: null, shots: [], crops: [], crops0: [], filter: 'none', stickers: [], frameId: null, history: [], gallery: false, link: true, final: null }; }
+function newSession() { return { layoutId: null, shots: [], crops: [], crops0: [], filters: [], filterAll: false, stickers: [], frameId: null, history: [], gallery: false, link: true, final: null }; }
 
 function goAttract() {
-  shootToken++; Idle.disarm(); stopTimers(); Cam.stop(); Sess = null;
+  shootToken++; LayPv.close(); Idle.disarm(); stopTimers(); Cam.stop(); Sess = null;
   $('#modal').classList.remove('show');
   show('attract');
 }
@@ -2257,22 +2282,74 @@ async function startSession() {
   if (ls.length <= 1) return chooseLayout(ls[0] || 'strip4');
   show('layouts');
   Idle.arm(EV.session.idleSecs, goAttract);
-  Cam.start().catch(() => { }); // warm up the camera while they choose
   const grid = $('#layouts .grid'); grid.innerHTML = '';
   const order = [EV.session.defLayout, ...ls.filter(k => k !== EV.session.defLayout)].filter(k => ls.includes(k));
   for (const k of order) {
     const L = LAYOUTS[k], card = document.createElement('button');
-    card.className = 'lcard' + (k === EV.session.defLayout ? ' def' : '');
+    card.className = 'lcard'; card.dataset.k = k;
     card.innerHTML = `<b>${esc(L.name)}</b><small>${esc(L.desc)}</small>`;
-    card.onclick = () => chooseLayout(k);
+    card.onclick = () => LayPv.select(k);
     grid.appendChild(card);
     composeFinal({ layoutId: k, shots: [], crops: [], filter: 'none', stickers: [], frameId: defaultFrame(EV, k), ev: EV, scale: 0.3 })
       .then(cv => card.prepend(cv));
   }
+  LayPv.open(order[0]);
 }
 
+/* ---------- live preview of the highlighted layout, shown before the guest confirms it ---------- */
+const LayPv = {
+  k: null, token: 0, frame: null, scale: 1,
+  async open(k) {
+    const token = ++this.token, v = $('#layouts video'), status = $('#layouts .status');
+    status.textContent = 'Starting camera…';
+    this.select(k); this.loop(token);
+    try {
+      await Cam.start();
+      if (token !== this.token || CURRENT !== 'layouts') { if (CURRENT === 'attract') Cam.stop(); return; } // cancelled while the camera was opening
+      await Cam.attach(v);
+      if (token === this.token) status.textContent = '';
+    } catch (e) { if (token === this.token) status.textContent = 'Live preview isn’t available, but you can still choose a layout'; }
+  },
+  close() { this.token++; $('#layouts video').srcObject = null; },
+  select(k) {
+    this.k = k; $$('#layouts .lcard').forEach(c => c.classList.toggle('sel', c.dataset.k === k));
+    this.layout();
+  },
+  async layout() {
+    const k = this.k, L = LAYOUTS[k], box = $('#layouts .box'), cv = $('canvas', box);
+    const fit = Math.min((box.clientWidth - 10) / L.W, (box.clientHeight - 10) / L.H); if (!(fit > 0)) return;
+    const scale = Math.min(1, fit * Math.min(2, devicePixelRatio || 1));
+    this.frame = null; this.scale = scale;
+    cv.width = Math.round(L.W * scale); cv.height = Math.round(L.H * scale);
+    cv.style.width = L.W * fit + 'px'; cv.style.height = L.H * fit + 'px';
+    this.draw();
+    const fr = await renderFrame(EV, k, defaultFrame(EV, k), scale);
+    if (this.k === k && this.scale === scale) { this.frame = fr; this.draw(); }
+  },
+  loop(token) {
+    let last = 0;
+    const step = now => {
+      if (token !== this.token || CURRENT !== 'layouts') return;
+      if (now - last > 38) { last = now; this.draw(); } // about 25 fps is enough and keeps tablets cool
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  },
+  draw() {
+    const L = LAYOUTS[this.k], v = $('#layouts video'), x = $('#layouts .box canvas').getContext('2d'), mirror = Device.get().mirrorPreview;
+    x.setTransform(this.scale, 0, 0, this.scale, 0, 0);
+    drawPhotos(x, L, [], [], 'none', this.scale);
+    if (v.srcObject && v.readyState >= 2) for (const s of L.slots) {
+      const r = cropRect({ width: v.videoWidth, height: v.videoHeight }, s, { cx: v.videoWidth / 2, cy: v.videoHeight / 2, z: 1 });
+      x.save(); x.translate(s[0] + (mirror ? s[2] : 0), s[1]); if (mirror) x.scale(-1, 1);
+      x.drawImage(v, r.x, r.y, r.w, r.h, 0, 0, s[2], s[3]); x.restore();
+    }
+    if (this.frame) x.drawImage(this.frame, 0, 0, L.W, L.H);
+  }
+};
+
 async function chooseLayout(k) {
-  Idle.disarm();
+  Idle.disarm(); LayPv.close();
   Sess.layoutId = k; Sess.frameId = defaultFrame(EV, k);
   show('shoot');
   runShoot();
@@ -2450,7 +2527,7 @@ const Adj = {
 async function openShare() {
   stopTimers();
   Sess.gallery = !!EV.sharing.defGallery; Sess.link = !!EV.sharing.defLink;
-  Sess.final = await composeFinal({ layoutId: Sess.layoutId, shots: Sess.shots, crops: Sess.crops, filter: Sess.filter, stickers: Sess.stickers, frameId: Sess.frameId, ev: EV, scale: 1 });
+  Sess.final = await composeFinal({ layoutId: Sess.layoutId, shots: Sess.shots, crops: Sess.crops, filter: Sess.filters, stickers: Sess.stickers, frameId: Sess.frameId, ev: EV, scale: 1 });
   Sess.finalURL = Sess.final.toDataURL('image/jpeg', 0.92);
   if (!EV.sharing.ask) return finalize();
   show('share');
@@ -2626,10 +2703,10 @@ const EMOJIS = ['😍', '😂', '🥳', '😎', '🤪', '😘', '🥰', '😜', 
 const TEXT_COLORS = ['#ffffff', '#222222', '#e04848', '#f2a33a', '#f2d24b', '#3ddc84', '#3aa0f2', '#9b6bff', '#ff6fb5'];
 
 const Ed = {
-  tab: 'filters', sel: null, s: 1, z: 1, px: 0, py: 0, vpts: new Map(), textColor: '#ffffff',
+  tab: 'filters', fi: 0, sel: null, s: 1, z: 1, px: 0, py: 0, vpts: new Map(), textColor: '#ffffff',
   get L() { return LAYOUTS[Sess.layoutId]; },
   async open() {
-    Sess.history = []; this.sel = null; this.tab = 'filters'; this.z = 1; this.px = this.py = 0; this.vpts.clear();
+    Sess.history = []; Sess.filters = this.L.slots.map(() => 'none'); Sess.filterAll = false; this.fi = 0; this.sel = null; this.tab = 'filters'; this.z = 1; this.px = this.py = 0; this.vpts.clear();
     show('edit');
     Timers.edit.start(EV.session.editSecs, () => this.finish());
     await new Promise(r => requestAnimationFrame(r));
@@ -2683,6 +2760,15 @@ const Ed = {
       this.px += (e.clientX - old.x) / 2; this.py += (e.clientY - old.y) / 2;
       if (d0 > 0) this.zoomTo(this.z * d1 / d0, (now[0].x + now[1].x) / 2, (now[0].y + now[1].y) / 2);
     });
+    let tap = null; // a tap (not a drag or pinch) on a photo selects it in the Filters tab
+    pv.addEventListener('pointerdown', e => { tap = pts.size || this.sel != null || e.target.closest('.stk, .zoombar') ? null : { id: e.pointerId, x: e.clientX, y: e.clientY }; }, true);
+    pv.addEventListener('pointerup', e => {
+      const t = tap; tap = null;
+      if (!t || t.id !== e.pointerId || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || !Sess || CURRENT !== 'edit' || this.tab !== 'filters' || Sess.filterAll) return;
+      const r = $('#edit .stack').getBoundingClientRect(), k = this.s * this.z, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+      const i = this.L.slots.findIndex(s => x >= s[0] && x <= s[0] + s[2] && y >= s[1] && y <= s[1] + s[3]);
+      if (i >= 0 && i !== this.fi) this.pickPhoto(i);
+    });
     const up = e => pts.delete(e.pointerId);
     pv.addEventListener('pointerup', up); pv.addEventListener('pointercancel', up);
     pv.addEventListener('wheel', e => { e.preventDefault(); this.zoomTo(this.z * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
@@ -2693,7 +2779,7 @@ const Ed = {
   dpr() { return Math.min(2, devicePixelRatio || 1); },
   renderPhoto() {
     const c = $('#edit .photo'), x = c.getContext('2d'), k = this._k;
-    x.setTransform(k, 0, 0, k, 0, 0); drawPhotos(x, this.L, Sess.shots, Sess.crops, Sess.filter, k);
+    x.setTransform(k, 0, 0, k, 0, 0); drawPhotos(x, this.L, Sess.shots, Sess.crops, Sess.filters, k);
   },
   async renderFrame() {
     const k = this._k, fr = await renderFrame(EV, Sess.layoutId, Sess.frameId, k);
@@ -2728,10 +2814,10 @@ const Ed = {
     }
   },
   select(i) { this.sel = i; $$('#edit .stk').forEach(el => el.classList.toggle('sel', +el.dataset.i === i)); },
-  pushHist() { Sess.history.push(JSON.stringify({ stickers: Sess.stickers, filter: Sess.filter, frameId: Sess.frameId })); if (Sess.history.length > 60) Sess.history.shift(); },
+  pushHist() { Sess.history.push(JSON.stringify({ stickers: Sess.stickers, filters: Sess.filters, filterAll: Sess.filterAll, frameId: Sess.frameId })); if (Sess.history.length > 60) Sess.history.shift(); },
   undo() {
     const h = Sess.history.pop(); if (!h) return toast('Nothing to undo');
-    const o = JSON.parse(h); const fChanged = o.filter !== Sess.filter, frChanged = o.frameId !== Sess.frameId;
+    const o = JSON.parse(h); const fChanged = o.filters.join() !== Sess.filters.join(), frChanged = o.frameId !== Sess.frameId;
     Object.assign(Sess, o); this.sel = null;
     if (fChanged) this.renderPhoto(); if (frChanged) this.renderFrame();
     this.renderStickers(); this.renderTabs();
@@ -2749,18 +2835,47 @@ const Ed = {
     $('#edit .tabs').innerHTML = tabs.map(([k, n]) => `<button data-t="${k}" class="${k === this.tab ? 'on' : ''}">${n}</button>`).join('');
     $$('#edit .tabs button').forEach(b => b.onclick = () => { this.tab = b.dataset.t; this.renderTabs(); });
     const body = $('#edit .tabbody'); body.innerHTML = ''; body.scrollTop = 0;
-    this['tab_' + this.tab](body);
+    this['tab_' + this.tab](body); this.markPhoto();
   },
+  /* outline the photo the next filter will go on */
+  markPhoto() {
+    const m = $('#edit .fmark'), L = this.L, on = this.tab === 'filters' && L.slots.length > 1 && !Sess.filterAll, s = L.slots[this.fi];
+    m.classList.toggle('hidden', !on);
+    Object.assign(m.style, { left: s[0] / L.W * 100 + '%', top: s[1] / L.H * 100 + '%', width: s[2] / L.W * 100 + '%', height: s[3] / L.H * 100 + '%' });
+  },
+  pickPhoto(i) { this.fi = i; const b = $('#edit .tabbody'), y = b.scrollTop; this.renderTabs(); b.scrollTop = y; },
   tab_filters(body) {
+    const L = this.L, many = L.slots.length > 1, thumbs = [];
+    const paint = (c, i, fid) => {
+      const s = L.slots[i], shot = Sess.shots[i], r = cropRect(shot, s, Sess.crops[i]), x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(shot, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height); applyFilter(x, 0, 0, c.width, c.height, fid);
+    };
+    const thumb = (w, i) => { const s = L.slots[i], c = document.createElement('canvas'); c.width = w; c.height = Math.round(w * s[3] / s[2]); return c; };
+    if (many) {
+      const top = document.createElement('div'); top.className = 'fpick';
+      top.innerHTML = `<label class="fall"><input type="checkbox" ${Sess.filterAll ? 'checked' : ''}> Apply to all photos</label><div class="fhint">${Sess.filterAll ? 'The filter goes on every photo' : 'Tap a photo, then choose its filter'}</div><div class="fphotos"></div>`;
+      L.slots.forEach((s, i) => {
+        const b = document.createElement('button'), c = thumb(120, i); b.className = Sess.filterAll || i === this.fi ? 'on' : '';
+        paint(c, i, Sess.filters[i]); thumbs.push(c); b.append(c, String(i + 1)); b.onclick = () => { if (!Sess.filterAll) this.pickPhoto(i); };
+        $('.fphotos', top).appendChild(b);
+      });
+      $('input', top).onchange = e => {
+        this.pushHist(); Sess.filterAll = e.target.checked;
+        if (Sess.filterAll) { Sess.filters = L.slots.map(() => Sess.filters[this.fi]); this.renderPhoto(); }
+        this.pickPhoto(this.fi);
+      };
+      body.appendChild(top);
+    }
     const g = document.createElement('div'); g.className = 'chips'; body.appendChild(g);
-    const shot = Sess.shots[0], slot = this.L.slots[0], r = cropRect(shot, slot, Sess.crops[0]);
-    const tw = 260, th = Math.round(tw * slot[3] / slot[2]);
     for (const [k, f] of Object.entries(FILTERS)) {
-      const b = document.createElement('button'); b.className = 'chip' + (k === Sess.filter ? ' on' : '');
-      const c = document.createElement('canvas'); c.width = tw; c.height = th; const x = c.getContext('2d');
-      x.drawImage(shot, r.x, r.y, r.w, r.h, 0, 0, tw, th); applyFilter(x, 0, 0, tw, th, k);
+      const b = document.createElement('button'); b.className = 'chip' + (k === Sess.filters[this.fi] ? ' on' : '');
+      const c = thumb(260, this.fi); paint(c, this.fi, k);
       b.append(c, f.name);
-      b.onclick = () => { if (Sess.filter === k) return; this.pushHist(); Sess.filter = k; this.renderPhoto(); $$('.chip', g).forEach(x => x.classList.toggle('on', x === b)); };
+      b.onclick = () => {
+        if (Sess.filters[this.fi] === k) return;
+        this.pushHist(); Sess.filters = Sess.filters.map((old, i) => (Sess.filterAll || i === this.fi ? k : old));
+        this.renderPhoto(); thumbs.forEach((t, i) => paint(t, i, Sess.filters[i])); $$('.chip', g).forEach(x => x.classList.toggle('on', x === b));
+      };
       g.appendChild(b);
     }
   },
@@ -3259,6 +3374,8 @@ const Admin = {
 
   $('#attract').addEventListener('click', () => startSession());
   $('#layouts .back').onclick = goAttract;
+  new ResizeObserver(() => { if (CURRENT === 'layouts' && LayPv.k) LayPv.layout(); }).observe($('#layouts .box')); // also fires when the layout cards finish loading
+  $('#layouts .use').onclick = () => { if (CURRENT === 'layouts') chooseLayout(LayPv.k); };
   $$('#shoot .back').forEach(b => b.onclick = goAttract);
   $('#share .finish').onclick = finalize;
   $('#done .close').onclick = goAttract;
